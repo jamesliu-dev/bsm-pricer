@@ -14,9 +14,9 @@ So I believe it is worth it to address some of the basics below, for my and read
 
 Let's start with a main assumption of BSM, **Geometric Brownian Motion (GBM)** which is an SDE chosen to model the spot price:
 
-$$
+```math
 \frac{dS}{S} = \mu \, dt + \sigma \, dW_t
-$$
+```
 
 Or
 
@@ -28,7 +28,11 @@ where
 
 $$
 \mu\ = \text{Physical World annual expected return, noisy and hard to get}
+$$
+$$
 \mu\,S,dt$ =\text{Drift}
+$$
+$$
 \sigma\,S,dW_t$ = \text{Diffusion}
 $$
 
@@ -38,12 +42,12 @@ $$
 # Behind the Codes
 A recap on the very simple European option payoff at time T:
 
-$$
+```math
 \text{Call payoff} = (S_T - K)^+ = \max(S_T - K, 0)
-$$
-$$
+```
+```math
 \text{Put payoff} = (K - S_T)^+ = \max(K - S_T, 0)
-$$
+```
 
 
 

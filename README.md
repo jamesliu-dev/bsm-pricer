@@ -26,15 +26,13 @@ dS = \mu S \, dt + \sigma S \, dW_t
 
 where 
 
-$$
+```math
 \mu\ = \text{Physical World annual expected return, noisy and hard to get}
-$$
-$$
-\mu\,S,dt$ =\text{Drift}
-$$
-$$
-\sigma\,S,dW_t$ = \text{Diffusion}
-$$
+
+\mu S \, dt =\text{Drift}
+
+\sigma S \, dW_t$ = \text{Diffusion}
+```
 
 
 

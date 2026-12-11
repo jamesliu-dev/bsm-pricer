@@ -15,13 +15,13 @@ So I believe it is worth it to address some of the basics below, for my and read
 Let's start with a main assumption of BSM, **Geometric Brownian Motion (GBM)** which is an SDE chosen to model the spot price:
 
 $$
-\frac{ds}{S} = \mu\,dt + \sigma\,dW_t
+\frac{ds}{S} = \mu\dt + \sigma\dW_t
 $$
 
 Or
 
 $$
-\text{dS} = \mu\,S,dt + \sigma\,S,dW_t
+\text{dS} = \mu\Sdt + \sigma\SdW_t
 $$
 
 where 

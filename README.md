@@ -20,9 +20,9 @@ $$
 
 Or
 
-$$
+'''math
 \text{dS} = \mu \, S, dt + \sigma \, S, dW_t
-$$
+'''
 
 where 
 

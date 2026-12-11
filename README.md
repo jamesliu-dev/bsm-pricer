@@ -30,11 +30,15 @@ where
 \begin {aligned}
 \mu\ = \text{Physical World annual expected return, noisy and hard to get} \\
 \mu S \, dt =\text{Drift}\\
-\sigma S \, dW_t$ = \text{Diffusion}
+\sigma S \, dW_t = \text{Diffusion}
 \end {aligned}
 ```
 
-
+Add explain on Wt which is Brownian factor
+then expand to Ito which is dV
+then construct delta hedged portfolio Pi = V - Delta*S
+which cancel out mu
+then we land on risk free rate as risk neutal return
 
 
 # Behind the Codes

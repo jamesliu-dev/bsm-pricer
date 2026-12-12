@@ -2,17 +2,17 @@
 Black-Scholes-Merton option pricing, Greeks, and implied volatility solver in Python
 
 # A Few Words on Risk Neutrality 
-Say there is a stock Alpha that can only be 70 and 120 after 5 years, with initial spot at 100. All major equity analysts including yourself covering this stock consider there is a 60% chance spot price will be 120, and 40% chance becoming 70.
+Say there is a stock Alpha that can only be 70 and 120 after 5 years, with initial spot at 100. All major equity analysts including yourself covering this stock consider there is a 70% chance spot price will be 120, and 30% chance becoming 70.
 
 What would be the fair price C of a 5-year European ATM Call on Alpha? Assuming i = 0 and q = 0. 
 
-If one calculates the fair price $S_t$ being:
+If one calculates:
 
 ```math
-S_t = 120 \times 60\% + 70 \times 40 \% = 100
+C = (120-100) \times 70\% + 0 \times 30% = 14
 ```
 
-Then this will yield C = 0, which does not make sense. The trick here is that the analysts' probabilities are not a risk neutral measure. 
+This is wrong and the correct C should be 12. The trick here is that the analysts' probabilities are not a risk neutral measure. 
 
 So I believe it is worth it to address some of the basics below on the two parallel universes, Physical measure (P) and Risk Neutral measure (Q).
 
@@ -46,14 +46,14 @@ W_{s+u} &= W_s + \underbrace{(W_{s+u} - W_s)}_{\text{increment over the next } u
 \end{aligned}
 ```
 
-$W_{s+u}$ and $W_s$ are independent and have the same distribution as $W_u$. Given variance of independent things can add, so we know the variance of $W_t$ scales **linearly** with time i.e. $c \times t$, $c$ is a constant. $c$ is further defined as just 1 because the existance of $\sigma$ in GBM which carries all the scaling.
+$W_{s+u}$ and $W_s$ are independent and have the same distribution as $W_u$. Given variance of independent things can add, so we know the variance of $W_t$ scales **linearly** with time i.e. $c \times t$, $c$ is a constant. $c$ is further defined as just 1 because the existnce of $\sigma$ in GBM which carries all the scaling.
 
 
 
 then expand to Ito which is dV
 then construct delta hedged portfolio Pi = V - Delta*S
 which cancel out mu
-then we land on risk free rate as risk neutal return
+then we land on risk free rate as risk neutral return
 
 
 # Behind the Codes

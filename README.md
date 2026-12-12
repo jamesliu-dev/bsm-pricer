@@ -38,12 +38,14 @@ dS = \mu S \, dt + \sigma S \, dW_t
 One note on $dt$ which is an instant - why it has to be an instant and why it can't be, say, a year? Technically $dt$ can be however long you want, but it will just be inaccurate. Setting dt to one year is really applying the whole year's percentage change once to the start price in one large step. In reality $S$ will update continuously throughout a year. To correctly compute, we will need to use Itô's Lemma with the help of a convexity adjustment ($\frac{1}{2}\sigma^2$). This is discussed later below. 
 
 Another note on W_t, why it is defined to $\sim \mathcal{N}(0, t)$? It is relatively easy to understand why mean is expected to be 0 given it is supposed to include unpredictable surprise. If it is non-zero, that bias can simply be incorporated in $\mu$ instead. For variance = $t$, consider finding the relationship between $t$ and $Wt$, and further decompose $t$ to time $s + u$:
+
 ```math
 \begin{aligned}
-f(t) &= \operatorname{Var}(W_t) \\
-W_{s+u} = W_s + \underbrace{(W_{s+u} - W_s)}_{\text{increment over the next } u}
+f(t) &= \mathop{\mathrm{Var}}(W_t) \\
+W_{s+u} &= W_s + \underbrace{(W_{s+u} - W_s)}_{\text{increment over the next } u}
 \end{aligned}
 ```
+
 $W_{s+u}$ and $W_s$ are independent and have the same distribution as $W_u$. Given Variance of independent things can add, so we know $W_t$ scales **linearly** with time i.e. c x t, c is a constant. c is further defined as just 1 because the existance of $\sigma$ in GBM which carries all the scaling.
 
 

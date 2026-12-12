@@ -2,9 +2,7 @@
 Black-Scholes-Merton option pricing, Greeks, and implied volatility solver in Python
 
 # A Few Words on Risk Neutrality 
-Let me start off with a question that I've found people stumbled upon:
-
-A stock Alpha that can only be 70 and 120 after 5 years, with initial spot at 100. Major equity analysts covering this stock consider there is a 60% chance spot price will be 120, and 40% chance becoming 70.
+Say A stock Alpha that can only be 70 and 120 after 5 years, with initial spot at 100. Major equity analysts covering this stock consider there is a 60% chance spot price will be 120, and 40% chance becoming 70.
 
 What would be the fair price C of a 5-year European ATM Call on Alpha? Assuming i = 0 and q = 0. 
 
@@ -16,9 +14,7 @@ S_t = 120 \times 60\% + 70 \times 40 \% = 100
 
 Then this will yield C = 0, which does not make sense. The trick here is that the analysts' probabilities are not a risk neutral measure. 
 
-
 So I believe it is worth it to address some of the basics below, for my and readers' (if any) benefit，on the two parallel universes, Physical measure (P) and Risk Neutral measure (Q).
-
 
 Let's start with a main assumption of BSM, **Geometric Brownian Motion (GBM)** which is an SDE chosen to model the spot price:
 
@@ -26,23 +22,28 @@ Let's start with a main assumption of BSM, **Geometric Brownian Motion (GBM)** w
 \frac{dS}{S} = \mu \, dt + \sigma \, dW_t
 ```
 
-Or
+This can be interpreted as the annualized return% of $S$ in a very short time $dt$, equals the expected annualized return% in $dt$ (drift) plus a random shock (diffusion). We can also rewrite the formula to:
 
 ```math
 dS = \mu S \, dt + \sigma S \, dW_t
 ```
-
 where 
 
 ```math
 \begin {aligned}
 \mu\ = \text{Physical World annual expected return, noisy and hard to get} \\
+d_t = a duration of an instant
+\sigma\ = volatility, the strength of the shocks
+W_t = Brownian motion, a random variable stands for the source of randomness（$W_t \sim \mathcal{N}(0, t)$）
+dW_t = An incremental change of the random term over d_t, which is independent of history, think of it the news arriving in the next instant ($dW_t \sim \mathcal{N}(0, dt)$）
 \mu S \, dt =\text{Drift}\\
 \sigma S \, dW_t = \text{Diffusion}
 \end {aligned}
 ```
 
-Add explain on Wt which is Brownian factor
+
+
+
 then expand to Ito which is dV
 then construct delta hedged portfolio Pi = V - Delta*S
 which cancel out mu

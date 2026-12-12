@@ -40,9 +40,8 @@ One note on $dt$ which is an instant - why it has to be an instant and why it ca
 Another note on W_t, why it is defined to $\sim \mathcal{N}(0, t)$? It is relatively easy to understand why mean is expected to be 0 given it is supposed to include unpredictable surprise. If it is non-zero, that bias can simply be incorporated in $\mu$ instead. For variance = $t$, consider finding the relationship between $t$ and $Wt$, and further decompose $t$ to time $s + u$:
 
 ```math
-f(t) &= \mathop{\mathrm{Var}}(W_t) \\
-```
-```math
+\begin{aligned}
+f(t) &= \mathrm{Var}(W_t) \\
 W_{s+u} &= W_s + \underbrace{(W_{s+u} - W_s)}_{\text{increment over the next } u}
 \end{aligned}
 ```

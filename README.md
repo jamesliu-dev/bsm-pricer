@@ -32,10 +32,10 @@ where
 ```math
 \begin {aligned}
 \mu\ = \text{Physical World annual expected return, noisy and hard to get} \\
-d_t = a duration of an instant \\
-\sigma\ = volatility, the strength of the shocks\\
-W_t = Brownian motion, a random variable stands for the source of randomness（$W_t \sim \mathcal{N}(0, t)$）\\
-dW_t = An incremental change of the random term over d_t, which is independent of history, think of it the news arriving in the next instant ($dW_t \sim \mathcal{N}(0, dt)$）\\
+d_t = \text{a duration of an instant} \\
+\sigma\ = \text{volatility, the strength of the shocks\\
+W_t = Brownian motion, a random variable stands for the source of randomness}（$W_t \sim \mathcal{N}(0, t)$）\\
+dW_t = \text{An incremental change of the random term over d_t, which is independent of history, think of it the news arriving in the next instant} ($dW_t \sim \mathcal{N}(0, dt)$）\\
 \mu S \, dt =\text{Drift}\\
 \sigma S \, dW_t = \text{Diffusion}
 \end {aligned}

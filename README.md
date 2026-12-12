@@ -46,7 +46,7 @@ W_{s+u} &= W_s + \underbrace{(W_{s+u} - W_s)}_{\text{increment over the next } u
 \end{aligned}
 ```
 
-$W_{s+u}$ and $W_s$ are independent and have the same distribution as $W_u$. Given Variance of independent things can add, so we know $W_t$ scales **linearly** with time i.e. c x t, c is a constant. c is further defined as just 1 because the existance of $\sigma$ in GBM which carries all the scaling.
+$W_{s+u}$ and $W_s$ are independent and have the same distribution as $W_u$. Given variance of independent things can add, so we know $W_t$ scales **linearly** with time i.e. $c \times t$, $c$ is a constant. $c$ is further defined as just 1 because the existance of $\sigma$ in GBM which carries all the scaling.
 
 
 

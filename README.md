@@ -60,6 +60,17 @@ f(s+u) = f(s) + f(u)
 which means $\mathrm{Var}(W_t)$ scales linearly with time, i.e. $f(t) = c \times t$. $c$ is further defined as just 1 because the existence of $\sigma$ in GBM which carries all the scaling.
 
 ## Itô Lemma 
+Oprion price can be deemed as a function $V(S,t)$ of Spot price $S$ and time $t$. We apply Taylor Expansion on the function:
+
+```math
+dV = V_t\,dt + V_S\,dS + \frac{1}{2} V_{SS}(dS)^2 + V_{St}\,dS\,dt + \frac{1}{2} V_{tt}(dt)^2 + \cdots
+```
+
+where
+
+| Item | Interpretation | what it means for option|
+|---|---|---|
+| $V_t\,dt$ | only time moved by $dt$ | $\text{Theta} \times dt$ |
 
 
 

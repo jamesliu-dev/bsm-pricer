@@ -20,7 +20,7 @@ C = p \times (120 - 100) = 0.6 \times 20 = 12
 
 I think it is worth to address some of the basics below on the two parallel universes, Physical measure (P) and Risk Neutral measure (Q).
 
-### Geometric Broanian Motion (GBM)
+## Geometric Broanian Motion (GBM)
 
 Let's start with a main assumption of BSM, **Geometric Brownian Motion (GBM)** which is an SDE chosen to model the spot price:
 
@@ -59,7 +59,7 @@ f(s+u) = f(s) + f(u)
 
 which means $\mathrm{Var}(W_t)$ scales linearly with time, i.e. $f(t) = c \times t$. $c$ is further defined as just 1 because the existence of $\sigma$ in GBM which carries all the scaling.
 
-### Itô Lemma 
+## Itô Lemma 
 
 
 

@@ -27,28 +27,17 @@ This can be interpreted as the annualized return% of $S$ in a very short time $d
 ```math
 dS = \mu S \, dt + \sigma S \, dW_t
 ```
-where 
-
-```math
-\begin {aligned}
-\mu\ = \text{Physical World annual expected return, noisy and hard to get} \\
-d_t = \text{a duration of an instant} \\
-\sigma\ = \text{volatility, the strength of the shocks\\
-W_t = Brownian motion, a random variable stands for the source of randomness}（$W_t \sim \mathcal{N}(0, t)$）\\
-dW_t = \text{An incremental change of the random term over d_t, which is independent of history, think of it the news arriving in the next instant} ($dW_t \sim \mathcal{N}(0, dt)$）\\
-\mu S \, dt =\text{Drift}\\
-\sigma S \, dW_t = \text{Diffusion}
-\end {aligned}
-```
 - $\mu$: annualized expected return under the real-world measure (noisy and hard to estimate)
+- $dt$: an infinitesimal time step, an instant
 - $\sigma$: volatility, the strength of the random shocks
-- $dt$: an infinitesimal time step
-- $W_t$: Brownian motion, the source of randomness, with $W_t \sim \mathcal{N}(0, t)$
+- $W_t$: Brownian motion, a random variable stands for the source of randomness, with $W_t \sim \mathcal{N}(0, t)$
 - $dW_t$: increment of $W$ over $dt$, independent of history, with $dW_t \sim \mathcal{N}(0, dt)$ (think of it as news arriving in the next instant)
 - $\mu S_t\,dt$: drift
 - $\sigma S_t\,dW_t$: diffusion
 
+One note on $dt$ which is an instant - why it has to be an instant and why it can't be, say, a year? Technically $dt$ can be however long you want, but it will just be inaccurate. It is not forbidden, just crude. 
 
+Setting dt to one year is really applying the whole year's percentage change once to the start price in one large step. In reality $S$ will update continuously throughout a year. To correctly compute, we will need to use Ito's Lemma with the help of a convexity adjustment ($1/2\sigma^2$). This is discussed later below. 
 
 then expand to Ito which is dV
 then construct delta hedged portfolio Pi = V - Delta*S

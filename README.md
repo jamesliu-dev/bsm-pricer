@@ -36,8 +36,8 @@ dS = \mu S \, dt + \sigma S \, dW_t
 - $\sigma$: volatility, i.e. the strength of the random shocks
 - $W_t$: Brownian motion, a random variable stands for the source of randomness. $W$ is a stochastic process and $W_0 = 0$ with independent increments evolving to time $t$. $W_t \sim \mathcal{N}(0, t)$
 - $dW_t$: increment of $W$ over $dt$, independent of history, with $dW_t \sim \mathcal{N}(0, dt)$ (think of it as news arriving in the next instant)
-- $\mu S\,dt$: drift
-- $\sigma S\,dW_t$: diffusion
+- $`\mu S\,dt`$: drift
+- $`\sigma S\,dW_t`$: diffusion
 
 One note on $dt$ which is an instant - why it has to be an instant and why it can't be, say, a year? Technically $dt$ can be however long you want, but it will just be inaccurate. Setting dt to one year is really applying the whole year's percentage change once to the start price in one large step. In reality $S$ will update continuously throughout a year. To correctly compute, we will need to use Itô's Lemma with the help of Itô Correction (a convexity adjustment of $\frac{1}{2}\sigma^2$). This will be discussed later.
 

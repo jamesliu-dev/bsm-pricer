@@ -37,7 +37,7 @@ dS = \mu S \, dt + \sigma S \, dW_t
 
 One note on $dt$ which is an instant - why it has to be an instant and why it can't be, say, a year? Technically $dt$ can be however long you want, but it will just be inaccurate. It is not forbidden, just crude. 
 
-Setting dt to one year is really applying the whole year's percentage change once to the start price in one large step. In reality $S$ will update continuously throughout a year. To correctly compute, we will need to use Ito's Lemma with the help of a convexity adjustment ($1/2\sigma^2$). This is discussed later below. 
+Setting dt to one year is really applying the whole year's percentage change once to the start price in one large step. In reality $S$ will update continuously throughout a year. To correctly compute, we will need to use Itô's Lemma with the help of a convexity adjustment ($frac{1}{2}\sigma^2$). This is discussed later below. 
 
 then expand to Ito which is dV
 then construct delta hedged portfolio Pi = V - Delta*S

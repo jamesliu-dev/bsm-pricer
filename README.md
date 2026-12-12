@@ -40,7 +40,13 @@ dW_t = \text{An incremental change of the random term over d_t, which is indepen
 \sigma S \, dW_t = \text{Diffusion}
 \end {aligned}
 ```
-
+- $\mu$: annualized expected return under the real-world measure (noisy and hard to estimate)
+- $\sigma$: volatility, the strength of the random shocks
+- $dt$: an infinitesimal time step
+- $W_t$: Brownian motion, the source of randomness, with $W_t \sim \mathcal{N}(0, t)$
+- $dW_t$: increment of $W$ over $dt$, independent of history, with $dW_t \sim \mathcal{N}(0, dt)$ (think of it as news arriving in the next instant)
+- $\mu S_t\,dt$: drift
+- $\sigma S_t\,dW_t$: diffusion
 
 
 

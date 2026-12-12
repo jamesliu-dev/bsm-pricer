@@ -9,12 +9,16 @@ What would be the fair price C of a 5-year European ATM Call on Alpha? Assuming 
 If one calculates:
 
 ```math
-C = (120-100) \times 70\% + 0 \times 30% = 14
+C = (120-100) \times 70\% + 0 \times 30\% = 14
 ```
 
-This is wrong and the correct C should be 12. The trick here is that the analysts' probabilities are not a risk neutral measure. 
+This is wrong and the correct C should be 12. The trick here is that the analysts' probabilities are not a risk neutral measure. The risk-neutral probability $p$ solves $120p + 70(1-p) = 100$, so $p = 60\%$, and:
 
-So I believe it is worth it to address some of the basics below on the two parallel universes, Physical measure (P) and Risk Neutral measure (Q).
+```math
+C = p \times (120 - 100) = 0.6 \times 20 = 12
+```
+
+I think it is worth to address some of the basics below on the two parallel universes, Physical measure (P) and Risk Neutral measure (Q).
 
 Let's start with a main assumption of BSM, **Geometric Brownian Motion (GBM)** which is an SDE chosen to model the spot price:
 
@@ -32,7 +36,7 @@ dS = \mu S \, dt + \sigma S \, dW_t
 - $\sigma$: volatility, i.e. the strength of the random shocks
 - $W_t$: Brownian motion, a random variable stands for the source of randomness. $W$ is a stochastic process and $W_0 = 0$ with independent increments evolving to time $t$. $W_t \sim \mathcal{N}(0, t)$
 - $dW_t$: increment of $W$ over $dt$, independent of history, with $dW_t \sim \mathcal{N}(0, dt)$ (think of it as news arriving in the next instant)
-- $\mu S\,dt$: drift
+- $\mu\Sdt$: drift
 - $\sigma S\,dW_t$: diffusion
 
 One note on $dt$ which is an instant - why it has to be an instant and why it can't be, say, a year? Technically $dt$ can be however long you want, but it will just be inaccurate. Setting dt to one year is really applying the whole year's percentage change once to the start price in one large step. In reality $S$ will update continuously throughout a year. To correctly compute, we will need to use Itô's Lemma with the help of Itô Correction (a convexity adjustment of $\frac{1}{2}\sigma^2$). This will be discussed later.
@@ -45,11 +49,19 @@ f(t) &= \mathrm{Var}(W_t) \\
 W_{s+u} &= W_s + \underbrace{(W_{s+u} - W_s)}_{\text{increment over the next } u}
 \end{aligned}
 ```
+The increment $W_{s+u}-W_s$ is independent of $W_s$ and has the same distribution as $W_u$. Variances of independent things add, so:
 
-$W_{s+u}$ and $W_s$ are independent and have the same distribution as $W_u$. Given variance of independent things can add, so we know the variance of $W_t$ scales **linearly** with time i.e. $c \times t$, $c$ is a constant. $c$ is further defined as just 1 because the existnce of $\sigma$ in GBM which carries all the scaling.
+```math
+f(s+u) = f(s) + f(u)
+```
+
+which means $\mathrm{Var}(W_t)$ scales linearly with time, i.e. $f(t) = c \times t$. $c$ is further defined as just 1 because the existence of $\sigma$ in GBM which carries all the scaling.
 
 
 
+
+
+*TODO*
 then expand to Ito which is dV
 then construct delta hedged portfolio Pi = V - Delta*S
 which cancel out mu

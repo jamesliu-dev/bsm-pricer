@@ -74,13 +74,13 @@ where
 | $V_s\,dS$ | only spot moved by $ds$ (1st derivative) | $\text{Delta} \times dt$ |
 | $\frac{1}{2}V_{SS}(dS)^2$ | converxity adjustment on $S$ (2nd derivative) | $\frac{1}{2}\Gamma(dS)^2$|
 | $V_{St}\,dS\,dt$ | cross item if $S$ and $t$ both move | Delta change with time, Charm |
-| $\frac{1}{2}V_{tt}(dt)^2$ | converxity adjustment on $t$ (2nd derivative) | 
-|
-| $\cdots$ | only time moved by $dt$ | $\text{Theta} \times dt$ |
+| $\frac{1}{2}V_{tt}(dt)^2$ | convexity adjustment on $t$ (2nd derivative) | Psi $\psi$, second order Theta|
+| $\cdots$ | Third derivative and beyond | very tiny |
 
 
 *TODO*
 then expand to Ito which is dV
+explain why some items can be ignored
 then construct delta hedged portfolio Pi = V - Delta*S
 which cancel out mu
 then we land on risk free rate as risk neutral return

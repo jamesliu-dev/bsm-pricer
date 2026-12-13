@@ -70,10 +70,13 @@ where
 
 | Item | Interpretation | what it means for option|
 |---|---|---|
-| $V_t\,dt$ | only time moved by $dt$ | $\text{Theta} \times dt$ |
-
-
-
+| $V_t\,dt$ | only time moved by $dt$ (1st derivative) | $\text{Theta} \times dt$ |
+| $V_s\,dS$ | only spot moved by $ds$ (1st derivative) | $\text{Delta} \times dt$ |
+| $\frac{1}{2}V_{SS}(dS)^2$ | converxity adjustment on $S$ (2nd derivative) | $\frac{1}{2}\Gamma(dS)^2$|
+| $V_{St}\,dS\,dt$ | cross item if $S$ and $t$ both move | Delta change with time, Charm |
+| $\frac{1}{2}V_{tt}(dt)^2$ | converxity adjustment on $t$ (2nd derivative) | 
+|
+| $\cdots$ | only time moved by $dt$ | $\text{Theta} \times dt$ |
 
 
 *TODO*

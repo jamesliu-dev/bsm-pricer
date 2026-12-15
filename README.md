@@ -60,7 +60,7 @@ f(s+u) = f(s) + f(u)
 which means $\mathrm{Var}(W_t)$ scales linearly with time, i.e. $f(t) = c \times t$. $c$ is further defined as just 1 because the existence of $\sigma$ in GBM which carries all the scaling.
 
 ## Itô Lemma 
-Oprion price can be deemed as a function $V(S,t)$ of Spot price $S$ and time $t$. We apply Taylor Expansion on the function:
+Option price can be deemed as a function $V(S,t)$ of Spot price $S$ and time $t$. We apply Taylor Expansion on the function:
 
 ```math
 dV = V_t\,dt + V_S\,dS + \frac{1}{2} V_{SS}(dS)^2 + V_{St}\,dS\,dt + \frac{1}{2} V_{tt}(dt)^2 + \cdots
@@ -71,11 +71,25 @@ where
 | Item | Interpretation | what it means for option|
 |---|---|---|
 | $V_t\,dt$ | only time moved by $dt$ (1st derivative) | $\text{Theta} \times dt$ |
-| $V_s\,dS$ | only spot moved by $ds$ (1st derivative) | $\text{Delta} \times dt$ |
+| $V_s\,dS$ | only spot moved by $ds$ (1st derivative) | $\text{Delta} \times dS$ |
 | $\frac{1}{2}V_{SS}(dS)^2$ | converxity adjustment on $S$ (2nd derivative) | $\frac{1}{2}\Gamma(dS)^2$|
 | $V_{St}\,dS\,dt$ | cross item if $S$ and $t$ both move | Delta change with time, Charm |
-| $\frac{1}{2}V_{tt}(dt)^2$ | convexity adjustment on $t$ (2nd derivative) | Psi $\psi$, second order Theta|
+| $\frac{1}{2}V_{tt}(dt)^2$ | convexity adjustment on $t$ (2nd derivative) | Second order Theta, Psi $\psi$, |
 | $\cdots$ | Third derivative and beyond | very tiny |
+
+Usually we consider any item that is lower than $dt$ is safe to ignore, in the limit as $dt \to 0$ since those items vanish. Let's test $dt = 10^{-4}$:
+
+| Item | Magnitude | Test Result | Comment |
+|---|---|---|---|
+| $V_S\,dS$ (Delta) | $\sqrt{dt}$ | $10^{-2}$ | Keep |
+| $V_t\,dt$ (Theta) | $dt$ | $10^{-4}$ | Keep |
+| $\frac{1}{2}V_{SS}(dS)^2$ (Gamma) | $(\sqrt{dt})^2 = dt$ | $10^{-4}$ | Keep |
+| $V_{St}\,dS\,dt$ (Charm) | $\sqrt{dt} \cdot dt = dt^{1.5}$ | $10^{-6}$ | Remove |
+| $\frac{1}{2}V_{tt}(dt)^2$（Psi） | $dt^2$ | $10^{-8}$ | Remove |
+| Third derivative, say $\frac{1}{6}V_{SSS}(dS)^3$ | $(\sqrt{dt})^3 = dt^{1.5}$ | $10^{-6}$ | Remove |
+
+Why $dt = 10^{-4}$? If $dt = 1$ (i.e. one year), all items above will not vanish.
+If time spans a year, it is correct that Charm and Psi are non-zero. In fact even for daily PnL attribution ($dt = 1/252&) Charm can serve useful to monitor the drift in Delta for hedging purposes. Say a call option that is around strike price (more specifically, $\sigma\sqrt{t}$ up or down vs strike) and is expiring tomorrow, Charm can be very large. An important note here is: In real life time is discrete, for example hedging is conducted on a daily basis. But in BSM time is continuous, so as $dt \to 0$ Delta and Theta will be updated automatically in the next instant, so Charm and Psi are 0.
 
 
 *TODO*

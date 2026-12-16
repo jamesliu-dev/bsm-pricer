@@ -120,7 +120,7 @@ We also know $(dW_t)^2 = dt$, so we are left with:
 ```math
 (dS)^2 = \sigma^2 S^2\,dt
 ```
-Now we bring back $dS = \mu S \, dt + \sigma S \, dW_t$ and $(dS)^2 = \sigma^2 S^2\,dt$ to $dV$:
+Now we bring back $dS = \mu S dt + \sigma S dW_t$ and $(dS)^2 = \sigma^2 S^2 dt$ to $dV$:
 
 ```math
 dV = V_t\,dt + V_S\,dS + \frac{1}{2} V_{SS}(dS)^2

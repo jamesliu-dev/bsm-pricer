@@ -120,6 +120,7 @@ We also know $(dW_t)^2 = dt$, so we are left with:
 ```math
 (dS)^2 = \sigma^2 S^2\,dt
 ```
+
 Now we bring back $dS = \mu S dt + \sigma S dW_t$ and $(dS)^2 = \sigma^2 S^2 dt$ to $dV$:
 
 ```math
@@ -131,9 +132,27 @@ We have:
 dV = V_t\,dt + V_S\,(\mu S \, dt + \sigma S \, dW_t) + \frac{1}{2} V_{SS}(\sigma^2 S^2\,dt)
 ```
 
+We can finally rewrite to:
+
+```math
+dV = \left(V_t + \mu S V_S + \frac{1}{2}\sigma^2 S^2 V_{SS}\right) dt + \sigma S V_S dW_t
+```
+
+## Delta Hedged Portfolio $\Pi = V - \Delta S$
+
+Just looking at an option V, it has random risk ($dWt$). Depend on different risk preference of investors, it is hard to give an option a "fair" price. 
+
+Hence we establish a Delta hedged portfolio to mathematically prove that the randomness of options can be perfectly replicated/hedged using stock and cash. 
+
+Once $dWt$ is hedged out, the portfolio $\Pi$ becomes a risk-free portfolio. Under a market of no arbitrage, any risk-free portfolio should yield a risk-free return $r$. In this way we remove the subjective risk preference and real-world expected return $\mu$ and lock in the fair price of an option. 
+
+
+
+In reality options are not always Delta hedged, does that void the Q measure?
+
+
+
 *TODO*
-then expand to Ito which is dV
-explain why some items can be ignored
 then construct delta hedged portfolio Pi = V - Delta*S
 which cancel out mu
 then we land on risk free rate as risk neutral return

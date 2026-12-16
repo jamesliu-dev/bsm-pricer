@@ -94,7 +94,32 @@ If time spans a year, it is correct that Charm and Psi are non-zero. In fact eve
 Why anything with a magnitude lower than $dt = 10^{-4}$ can be removed?
 Given BSM considers time is continuous, if an item has a magnitude that is smaller than $dt$, as $dt \to 0$ that item will $\to 0$, hence we can safely remove that item.
 
+Why $dt$ is so special here that we use it as the threshold?
+The meaning of $dV$ here is really the option price change in an instant. What we really care about is how much option price change from time 0 to time $T$. This involves integrate $dV$ over $[0,T]$ as the limit of a sum of $N = \frac{1}{dt}$ infinitesimal steps.
 
+Hence after removing the smaller item we arrive at this:
+
+```math
+dV = V_t\,dt + V_S\,dS + \frac{1}{2} V_{SS}(dS)^2
+```
+
+Next we square the GBM formula $dS = \mu S \, dt + \sigma S \, dW_t$ and arrive at:
+
+```math
+(dS)^2 = (\mu S\,dt + \sigma S\,dW_t)^2 = \mu^2 S^2 (dt)^2 + 2\mu\sigma S^2\,dt\,dW_t + \sigma^2 S^2 (dW_t)^2
+```
+We are going to put $(dS)^2$ into $dV$ later so we can do the same materiality test $dt = 10^{-4}$ for order of magnitude $\lt dt$:
+
+| Item | Magnitude | Test Result | Comment |
+|---|---|---|---|
+| $\mu^2 S^2 (dt)^2$ | $(dt)^2$ | $10^{-8}$ | Remove |
+| $2\mu\sigma S^2\,dt\,dW_t$ | $dt \cdot \sqrt{dt} = dt^{1.5}$| $10^{-6}$ | Remove |
+| $\sigma^2 S^2 (dW_t)^2$ | $(\sqrt{dt})^2 = dt$ | $10^{-4}$ | Keep |
+
+So we are left with:
+```math
+(dS)^2 = \sigma^2 S^2\,dt
+```
 
 
 *TODO*

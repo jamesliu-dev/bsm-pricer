@@ -116,7 +116,7 @@ We are going to put $(dS)^2$ into $dV$ later so we can do the same materiality t
 | $2\mu\sigma S^2\,dt\,dW_t$ | $dt \cdot \sqrt{dt} = dt^{1.5}$| $10^{-6}$ | Remove |
 | $\sigma^2 S^2 (dW_t)^2$ | $(\sqrt{dt})^2 = dt$ | $10^{-4}$ | Keep |
 
-So we are left with:
+We also know $(dW_t)^2 = dt$, so we are left with:
 ```math
 (dS)^2 = \sigma^2 S^2\,dt
 ```

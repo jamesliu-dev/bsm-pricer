@@ -57,9 +57,9 @@ The increment $W_{s+u}-W_s$ is independent of $W_s$ and has the same distributio
 f(s+u) = f(s) + f(u)
 ```
 
-which means $\mathrm{Var}(W_t)$ scales linearly with time, i.e. $f(t) = c \times t$. $c$ is further defined as just 1 because the existence of $\sigma$ in GBM which carries all the scaling.
+which means $\mathrm{Var}(W_t)$ scales linearly with time, i.e. $f(t) = c \times t$. $c$ is further defined as just 1 because the existence of $\sigma$ in GBM which carries all the scaling. This important to keep in mind as we later refer back to BSM in Itô's Lemma.
 
-## Itô Lemma 
+## Itô's Lemma 
 Option price can be deemed as a function $V(S,t)$ of Spot price $S$ and time $t$. We apply Taylor Expansion on the function:
 
 ```math
@@ -120,7 +120,16 @@ We also know $(dW_t)^2 = dt$, so we are left with:
 ```math
 (dS)^2 = \sigma^2 S^2\,dt
 ```
+Now we bring back $dS = \mu S \, dt + \sigma S \, dW_t$ and $(dS)^2 = \sigma^2 S^2\,dt$ to $dV$:
 
+```math
+dV = V_t\,dt + V_S\,dS + \frac{1}{2} V_{SS}(dS)^2
+```
+We have:
+
+```math
+dV = V_t\,dt + V_S\,(\mu S \, dt + \sigma S \, dW_t) + \frac{1}{2} V_{SS}(\sigma^2 S^2\,dt)
+```
 
 *TODO*
 then expand to Ito which is dV

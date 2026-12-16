@@ -1,5 +1,5 @@
-# bsm-pricer
-Black-Scholes-Merton option pricing, Greeks, and implied volatility solver in Python
+# Methodology
+This essay serves as the backbone of this project.
 
 # A Few Words on Risk Neutrality 
 Say there is a stock Alpha that can only be 70 and 120 after 5 years, with initial spot at 100. All major equity analysts including yourself covering this stock consider there is a 70% chance spot price will be 120, and 30% chance becoming 70.

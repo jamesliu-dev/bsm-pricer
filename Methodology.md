@@ -68,36 +68,36 @@ dV = V_t\,dt + V_S\,dS + \frac{1}{2} V_{SS}(dS)^2 + V_{St}\,dS\,dt + \frac{1}{2}
 
 where
 
-| Item | Interpretation | what it means for option|
+| Term | Interpretation | what it means for option|
 |---|---|---|
-| $V_t\,dt$ | only time moved by $dt$ (1st derivative) | $\text{Theta} \times dt$ |
-| $V_s\,dS$ | only spot moved by $ds$ (1st derivative) | $\text{Delta} \times dS$ |
-| $\frac{1}{2}V_{SS}(dS)^2$ | converxity adjustment on $S$ (2nd derivative) | $\frac{1}{2}\Gamma(dS)^2$|
-| $V_{St}\,dS\,dt$ | cross item if $S$ and $t$ both move | Delta change with time, Charm |
-| $\frac{1}{2}V_{tt}(dt)^2$ | convexity adjustment on $t$ (2nd derivative) | Second order Theta, Psi $\psi$, |
+| $V_tdt$ | only time moved by $dt$ (1st derivative) | $\text{Theta} \times dt$ |
+| $V_S\,dS$ | only spot moved by $dS$ (1st derivative) | $\text{Delta} \times dS$ |
+| $\frac{1}{2}V_{SS}(dS)^2$ | convexity adjustment on $S$ (2nd derivative) | $\frac{1}{2}\Gamma(dS)^2$|
+| $V_{St}\,dS\,dt$ | cross term if $S$ and $t$ both move | Delta change with time, Charm |
+| $\frac{1}{2}V_{tt}(dt)^2$ | convexity adjustment on $t$ (2nd derivative) | Second order Theta |
 | $\cdots$ | Third derivative and beyond | very tiny |
 
-Usually we consider any item that is lower than $dt$ is safe to ignore, in the limit as $dt \to 0$ since those items vanish. Let's test $dt = 10^{-4}$, anything with lower magnitude can be removed:
+Usually we consider any term that is of higher order than $dt$ is safe to ignore, in the limit as $dt \to 0$ since those terms vanish. Let's test $dt = 10^{-4}$, anything with lower magnitude can be removed:
 
-| Item | Magnitude | Test Result | Comment |
+| Term | Magnitude | Test Result | Comment |
 |---|---|---|---|
 | $V_S\,dS$ (Delta) | $\sqrt{dt}$ | $10^{-2}$ | Keep |
 | $V_t\,dt$ (Theta) | $dt$ | $10^{-4}$ | Keep |
 | $\frac{1}{2}V_{SS}(dS)^2$ (Gamma) | $(\sqrt{dt})^2 = dt$ | $10^{-4}$ | Keep |
 | $V_{St}\,dS\,dt$ (Charm) | $\sqrt{dt} \cdot dt = dt^{1.5}$ | $10^{-6}$ | Remove |
-| $\frac{1}{2}V_{tt}(dt)^2$（Psi） | $dt^2$ | $10^{-8}$ | Remove |
+| $\frac{1}{2}V_{tt}(dt)^2$（Second order time term） | $dt^2$ | $10^{-8}$ | Remove |
 | Third derivative, say $\frac{1}{6}V_{SSS}(dS)^3$ | $(\sqrt{dt})^3 = dt^{1.5}$ | $10^{-6}$ | Remove |
 
-Why $dt = 10^{-4}$? If $dt = 1$ (i.e. one year), all items above will not vanish?
-If time spans a year, it is correct that Charm and Psi are non-zero. In fact even for daily PnL attribution where $dt = 1/252$ Charm can serve useful to monitor the drift in Delta for hedging purposes. Say a call option that is around strike price (more specifically, $\sigma\sqrt{t}$ up or down vs strike) and is expiring tomorrow, Charm can be very large. An important note here is: In real life time is discrete, for example hedging is conducted on a daily basis. But in BSM time is continuous, so as $dt \to 0$ Delta and Theta will be updated automatically in the next instant, so Charm and Psi are 0.
+Why $dt = 10^{-4}$? If $dt = 1$ (i.e. one year), all terms above will not vanish?
+If time spans a year, it is correct that Charm and $Vtt$$ are non-zero. In fact even for daily PnL attribution where $dt = 1/252$ Charm can serve useful to monitor the drift in Delta for hedging purposes. Say a call option that is around strike price (more specifically, $\sigma\sqrt{t}$ up or down vs strike) and is expiring tomorrow, Charm can be very large. An important note here is: In real life time is discrete, for example hedging is conducted on a daily basis. But in BSM time is continuous, so as $dt \to 0$ Delta and Theta will be updated automatically in the next instant, so the contribution of the Charm term and $Vtt$ vanishes.
 
-Why anything with a magnitude lower than $dt = 10^{-4}$ can be removed?
-Given BSM considers time is continuous, if an item has a magnitude that is smaller than $dt$, as $dt \to 0$ that item will $\to 0$, hence we can safely remove that item.
+Why anything with higher order than $dt = 10^{-4}$ can be removed?
+Given BSM considers time is continuous, if an term has a magnitude that is smaller than $dt$, as $dt \to 0$ that term will $\to 0$, hence we can safely remove that term.
 
 Why $dt$ is so special here that we use it as the threshold?
-The meaning of $dV$ here is really the option price change in an instant. What we really care about is how much option price change from time 0 to time $T$. This involves integrate $dV$ over $[0,T]$ as the limit of a sum of $N = \frac{1}{dt}$ infinitesimal steps.
+The meaning of $dV$ here is really the option price change in an instant. What we really care about is how much option price change from time 0 to time $T$. This involves integrate $dV$ over $[0,T]$ as the limit of a sum of $N = \frac{T}{dt}$ infinitesimal steps ($dt\to0$). Over $[0,T]$ there are $N=T/dt$ steps. A term of size $dt^k$ sums to at most order $N\,dt^k = T\,dt^{k-1}$, which vanishes as $dt\to0$ if $k>1$. Terms of order $dt$ or larger must be kept.
 
-Hence after removing the smaller item we arrive at this:
+Hence after removing the smaller term we arrive at this:
 
 ```math
 dV = V_t\,dt + V_S\,dS + \frac{1}{2} V_{SS}(dS)^2
@@ -110,7 +110,7 @@ Next we square the GBM formula $dS = \mu S \, dt + \sigma S \, dW_t$ and arrive 
 ```
 We are going to put $(dS)^2$ into $dV$ later so we can do the same materiality test $dt = 10^{-4}$ for order of magnitude $\lt dt$:
 
-| Item | Magnitude | Test Result | Comment |
+| Term | Magnitude | Test Result | Comment |
 |---|---|---|---|
 | $\mu^2 S^2 (dt)^2$ | $(dt)^2$ | $10^{-8}$ | Remove |
 | $2\mu\sigma S^2\,dt\,dW_t$ | $dt \cdot \sqrt{dt} = dt^{1.5}$| $10^{-6}$ | Remove |

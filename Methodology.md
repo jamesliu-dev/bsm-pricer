@@ -171,7 +171,18 @@ We can rewrite $d\Pi = dV - \Delta dS - S d\Delta - d\Delta dS$ to:
 \underbrace{d(V - \Delta S)}_{\text{Portfolio Value Change}} = \underbrace{dV - \Delta dS}_{\text{P\&L}} - \underbrace{(S + dS) d\Delta}_{\text{Rebalancing with self financing}}
 ```
 
-Here for the rebalancing term - this is done through self-financing where you short less stocks through borrowing money or vice versa. Of course here we are assuming no transaction cost. The rebalancing results in only an in-and-out between cash balance and stock, hence does not impact the portfolio gain. 
+Here for the rebalancing term - this is done through self-financing where you short less stocks through borrowing money or vice versa. Of course here we are assuming no transaction cost. The rebalancing results in only an in-and-out between cash balance and stock, hence does not impact the portfolio gain. To consider the transaction cost, one way we can use is using Leland adjusted volatility (I won't go too deep into this in thsi project):
+
+```math
+\hat{\sigma}^2 = \sigma^2 \left(1 \pm \sqrt{\frac{2}{\pi} \frac{2c}{\sigma \sqrt{\delta t}}}\right)
+```
+- $\hat{\sigma}$: cost-adjusted volatility
+- $\sigma$: underlying volatility (annualized)
+- $c$: one-way proportional transaction cost rate
+- $\delta t$: rebalancing interval (in years)
+- $+$: for the hedger who is short a vanilla option (short Gamma); transaction costs mean the option must be sold at a higher price
+- $-$: for the hedger who is long the option
+
 In another way to interpret this - in an instant between $[t,t+dt]$, at time $t$ we are Delta hedged using $\Delta t$ shares of stock, that amount of shares will not change in an instant. After time $dt$ at time $t + dt$, stock value changed by $dS$, option value changed by $dV$, hence my PnL is just simply $dV - \Delta tdS$.
 
 

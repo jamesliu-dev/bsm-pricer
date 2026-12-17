@@ -161,7 +161,7 @@ Pi = V - \Delta S
 with the assumption that $\Delta$ does not change in the instant between $[t, t+dt]$:
 
 ```math
-d\Pi = dV - \Delta dS
+d\Pi = dV - \Delta_t dS
 ```
 We need that assumption since technically speaking, $d\Pi = dV - \Delta dS - S d\Delta - d\Delta dS$. But here the definition of $d\Pi$ is interpreted as how much this portfolio has earned, not how much the portfolio value has changed. 
 

@@ -174,8 +174,9 @@ We can rewrite $d\Pi = dV - \Delta dS - S d\Delta - d\Delta dS$ to:
 Here for the rebalancing term - this is done through self-financing where you short less stocks through borrowing money or vice versa. Of course here we are assuming no transaction cost. The rebalancing results in only an in-and-out between cash balance and stock, hence does not impact the portfolio gain. To consider the transaction cost, one way we can use is using Leland adjusted volatility (I won't go too deep into this in thsi project):
 
 ```math
-\hat{\sigma}^2 = \sigma^2 \left(1 \pm \sqrt{\frac{2}{\pi} \frac{2c}{\sigma \sqrt{\delta t}}}\right)
+\hat\sigma^2=\sigma^2\left(1\pm\sqrt{\frac{2}{\pi}}\,\frac{2c}{\sigma\sqrt{\delta t}}\right)
 ```
+
 - $\hat{\sigma}$: cost-adjusted volatility
 - $\sigma$: underlying volatility (annualized)
 - $c$: one-way proportional transaction cost rate

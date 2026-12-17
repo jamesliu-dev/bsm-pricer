@@ -155,7 +155,7 @@ In real life, it is impossible for market makers to perfectly hedge continuously
 A Delta hedged portfolio is ($\Delta = Vs$):
 
 ```math
-d\Pi = V - \Delta S
+\Pi = V - \Delta S
 ```
 
 with the assumption that $\Delta$ does not change in the instant between $[t, t+dt]$:

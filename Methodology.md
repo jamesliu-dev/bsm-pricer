@@ -71,9 +71,9 @@ where
 | Term | Interpretation | what it means for option|
 |---|---|---|
 | $V_tdt$ | only time moved by $dt$ (1st derivative) | $\text{Theta} \times dt$ |
-| $V_S\,dS$ | only spot moved by $dS$ (1st derivative) | $\text{Delta} \times dS$ |
+| $V_SdS$ | only spot moved by $dS$ (1st derivative) | $\text{Delta} \times dS$ |
 | $\frac{1}{2}V_{SS}(dS)^2$ | convexity adjustment on $S$ (2nd derivative) | $\frac{1}{2}\Gamma(dS)^2$|
-| $V_{St}\,dS\,dt$ | cross term if $S$ and $t$ both move | Delta change with time, Charm |
+| $V_{St}\,dSdt$ | cross term if $S$ and $t$ both move | Delta change with time, Charm |
 | $\frac{1}{2}V_{tt}(dt)^2$ | convexity adjustment on $t$ (2nd derivative) | Second order Theta |
 | $\cdots$ | Third derivative and beyond | very tiny |
 
@@ -81,10 +81,10 @@ Usually we consider any term that is of higher order than $dt$ is safe to ignore
 
 | Term | Magnitude | Test Result | Comment |
 |---|---|---|---|
-| $V_S\,dS$ (Delta) | $\sqrt{dt}$ | $10^{-2}$ | Keep |
-| $V_t\,dt$ (Theta) | $dt$ | $10^{-4}$ | Keep |
+| $V_SdS$ (Delta) | $\sqrt{dt}$ | $10^{-2}$ | Keep |
+| $V_tdt$ (Theta) | $dt$ | $10^{-4}$ | Keep |
 | $\frac{1}{2}V_{SS}(dS)^2$ (Gamma) | $(\sqrt{dt})^2 = dt$ | $10^{-4}$ | Keep |
-| $V_{St}\,dS\,dt$ (Charm) | $\sqrt{dt} \cdot dt = dt^{1.5}$ | $10^{-6}$ | Remove |
+| $V_{St}dSdt$ (Charm) | $\sqrt{dt} \cdot dt = dt^{1.5}$ | $10^{-6}$ | Remove |
 | $\frac{1}{2}V_{tt}(dt)^2$（Second order time term） | $dt^2$ | $10^{-8}$ | Remove |
 | Third derivative, say $\frac{1}{6}V_{SSS}(dS)^3$ | $(\sqrt{dt})^3 = dt^{1.5}$ | $10^{-6}$ | Remove |
 
@@ -113,7 +113,7 @@ We are going to put $(dS)^2$ into $dV$ later so we can do the same materiality t
 | Term | Magnitude | Test Result | Comment |
 |---|---|---|---|
 | $\mu^2 S^2 (dt)^2$ | $(dt)^2$ | $10^{-8}$ | Remove |
-| $2\mu\sigma S^2\,dt\,dW_t$ | $dt \cdot \sqrt{dt} = dt^{1.5}$| $10^{-6}$ | Remove |
+| $2\mu\sigma S^2dtdW_t$ | $dt \cdot \sqrt{dt} = dt^{1.5}$| $10^{-6}$ | Remove |
 | $\sigma^2 S^2 (dW_t)^2$ | $(\sqrt{dt})^2 = dt$ | $10^{-4}$ | Keep |
 
 We also know $(dW_t)^2 = dt$, so we are left with:

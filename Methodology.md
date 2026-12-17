@@ -146,10 +146,33 @@ Hence we establish a Delta hedged portfolio to mathematically prove that the ran
 
 Once $dWt$ is hedged out, the portfolio $\Pi$ becomes a risk-free portfolio. Under a market of no arbitrage, any risk-free portfolio should yield a risk-free return $r$. In this way we remove the subjective risk preference and real-world expected return $\mu$ and lock in the fair price of an option. 
 
-
-
 In reality options are not always Delta hedged, does that void the Q measure?
+The answer is **No** - because the option price is determined by market makers, instead of speculators who do not hedge and take directional bet. Whenever you buy an option from the market makers, that option itself is Delta hedged by the market makers. If the market price is higher than what it is under the Q measure, sell-side banks will just arbitrage by selling the option at the higher price and hedge the Delta, and vice versa.
+So the "cost" of that option is calculated under the Q measure from the sell-side. 
 
+In real life, it is impossible for market makers to perfectly hedge continuously. In practice the hedge is usually discrete and is done only on a daily basis. This resulted in hedging PnL and model risk the desk will have to manage. Even with these limitations, the Q measure remains the common frame of reference for the entire derivatives world. The more sophisticated models (Local Vol, Heston, SLV) and PnL attributions are all an extension on this framework. 
+
+A Delta hedged portfolio is ($\Delta = Vs$):
+
+'''math
+Pi = V - \Delta S
+'''
+
+with the assumption that $\Delta$ does not change in the instant between $[t, t+dt]$:
+
+```math
+d\Pi = dV - \Delta dS
+```
+We need that assumption since technically speaking, $d\Pi = dV - \Delta dS - S d\Delta - d\Delta dS$. But here the definition of $d\Pi$ is interpreted as how much this portfolio has earned, not how much the portfolio value has changed. 
+
+We can rewrite $d\Pi = dV - \Delta dS - S d\Delta - d\Delta dS$ to: 
+
+```math
+\underbrace{d(V - \Delta S)}_{\text{Portfolio Value Change}} = \underbrace{dV - \Delta dS}_{\text{P\&L}} - \underbrace{(S + dS) d\Delta}_{\text{Rebalancing with self financing}}
+```
+
+Here for the rebalancing term - this is done through self-financing where you short less stocks through borrowing money or vice versa. Of course here we are assuming no transaction cost. The rebalancing results in only an in-and-out between cash balance and stock, hence does not impact the portfolio gain. 
+In another way to interpret this - in an instant between $[t,t+dt]$, at time $t$ we are Delta hedged using $\Delta t$ shares of stock, that amount of shares will not change in an instant. After time $dt$ at time $t + dt$, stock value changed by $dS$, option value changed by $dV$, hence my PnL is just simply $dV - \Delta tdS$.
 
 
 *TODO*

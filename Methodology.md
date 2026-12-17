@@ -155,7 +155,7 @@ In real life, it is impossible for market makers to perfectly hedge continuously
 A Delta hedged portfolio is ($\Delta = Vs$):
 
 ```math
-Pi = V - \Delta S
+d\Pi = V - \Delta S
 ```
 
 with the assumption that $\Delta$ does not change in the instant between $[t, t+dt]$:
@@ -171,7 +171,7 @@ We can rewrite $d\Pi = dV - \Delta dS - S d\Delta - d\Delta dS$ to:
 \underbrace{d(V - \Delta S)}_{\text{Portfolio Value Change}} = \underbrace{dV - \Delta dS}_{\text{P\&L}} - \underbrace{(S + dS) d\Delta}_{\text{Rebalancing with self financing}}
 ```
 
-Here for the rebalancing term - this is done through self-financing where you short less stocks through borrowing money or vice versa. Of course here we are assuming no transaction cost. The rebalancing results in only an in-and-out between cash balance and stock, hence does not impact the portfolio gain. To consider the transaction cost, one way we can use is using Leland adjusted volatility (I won't go too deep into this in thsi project):
+Here for the rebalancing term - this is done through self-financing where you short less stocks through borrowing money or vice versa. Of course here we are assuming no transaction cost. The rebalancing results in only an in-and-out between cash balance and stock, hence does not impact the portfolio gain. To consider the transaction cost, one way we can use is using Leland adjusted volatility (I won't go too deep in this project):
 
 ```math
 \hat\sigma^2=\sigma^2\left(1\pm\sqrt{\frac{2}{\pi}}\,\frac{2c}{\sigma\sqrt{\delta t}}\right)

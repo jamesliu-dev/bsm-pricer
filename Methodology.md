@@ -253,7 +253,7 @@ V_t + \frac{1}{2}\sigma^2 S^2 V_{SS} - qSV_S = rV - rSV_S
 ```math
 \underbrace{V_t}_{\text{Theta decay}} + \underbrace{(r-q)S V_S}_{\text{Carry: financing cost of holding the } \Delta \text{ shares}} + \underbrace{\frac{1}{2}\sigma^2 S^2 V_{SS}}_{\text{Gamma return}} = rV
 ```
-
+This describes if you spend $V$ dollar to buy an option and is Delta hedged, the P&L from the risk-free portfolio (Theta + Carry + Gamma) must equal the risk free return as if we deposit that $V$ dollar in the bank and deduct the carry cost of shorting the stock for Delta hedge.
 
 
 

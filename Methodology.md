@@ -251,7 +251,7 @@ V_t + \frac{1}{2}\sigma^2 S^2 V_{SS} - qSV_S = rV - rSV_S
 ```
 **We now arrive at the Black-Scholes PDE**
 ```math
-\underbrace{V_t}_{\text{Theta Decay}} + \underbrace{(r-q)SV_S}_{\text{Carry,Financing cost of holding the \Delta shares}} + \underbrace{\frac{1}{2}\sigma^2 S^2 V_{SS}}_{\text{Return from Gamma}} = rV
+\underbrace{V_t}_{\text{Theta decay}} + \underbrace{(r-q)S V_S}_{\text{Carry: financing cost of holding the } \Delta \text{ shares}} + \underbrace{\frac{1}{2}\sigma^2 S^2 V_{SS}}_{\text{Gamma return}} = rV
 ```
 
 

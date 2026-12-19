@@ -227,7 +227,7 @@ In $\Pi = V - \Delta S$ we shorted $\Delta$ shares of stock. If there is dividen
 ```
 So if there is dividend, we should update $d\Pi$ to:
 ```math
-d\Pi =  \left(V_t + \frac{1}{2}\sigma^2 S^2 V_{SS}\right - qSV_S) dt
+d\Pi =  (V_t + \frac{1}{2}\sigma^2 S^2 V_{SS} - qSV_S) dt
 ```
 
 ## No Arbitrage condition
@@ -243,11 +243,11 @@ d\Pi = r (V - V_S S$) dt = (rV - rSV_S) dt
 ```
 Plug in the $d\Pi =  \left(V_t + \frac{1}{2}\sigma^2 S^2 V_{SS}\right) dt$ from prior section:
 ```math
-\left(V_t + \frac{1}{2}\sigma^2 S^2 V_{SS}\right - qSV_S) dt = (rV - rSV_S) dt
+(V_t + \frac{1}{2}\sigma^2 S^2 V_{SS} - qSV_S) dt = (rV - rSV_S) dt
 ```
 $dt$ cancels out:
 ```math
-V_t + \frac{1}{2}\sigma^2 S^2 V_{SS}\right - qSV_S = rV - rSV_S
+V_t + \frac{1}{2}\sigma^2 S^2 V_{SS} - qSV_S = rV - rSV_S
 ```
 **We now arrive at the Black-Scholes PDE**
 ```math
@@ -255,14 +255,6 @@ V_t + (r-q)SV_S + \frac{1}{2}\sigma^2 S^2 V_{SS} = rV
 ```
 
 
-
-## No Arbitrage condition with Dividend
-
-In $\Pi = V - \Delta S$ we shorted $\Delta$ shares of stock. If there is dividend, we need to pay the dividend back to the ones lent us the shares. In a time of $dt$, each share pays $qSdt$ dividend. So the cash outflow of shorting $\Delta$ shares of stock is:
-
-```math
--\Delta \cdot qS dt = -qS V_S dt
-```
 
 
 

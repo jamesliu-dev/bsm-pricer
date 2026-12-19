@@ -207,9 +207,12 @@ d\Pi =  \left(V_t + \mu S V_S + \frac{1}{2}\sigma^2 S^2 V_{SS}\right) dt + \sigm
 ```
 which is:
 ```math
-d\Pi =  V_t dt + \underbrace{\mu S V_S dt}_{\text{cancelled}} + frac{1}{2}\sigma^2 S^2 V_{SS} dt + \underbrace{\sigma S V_S dW_t}_{\text{cancelled}} - \underbrace{\mu S V_S dt}_{\text{cancelled}} - \underbrace{\sigma S V_S dW_t}_{\text{cancelled}}
+d\Pi =  V_t dt + \underbrace{\mu S V_S dt}_{\text{cancelled}} + \frac{1}{2}\sigma^2 S^2 V_{SS} dt + \underbrace{\sigma S V_S dW_t}_{\text{cancelled}} - \underbrace{\mu S V_S dt}_{\text{cancelled}} - \underbrace{\sigma S V_S dW_t}_{\text{cancelled}}
 ```
-
+or
+```math
+d\Pi =  V_t dt + \frac{1}{2}\sigma^2 S^2 V_{SS} dt
+```
 
 
 *TODO*

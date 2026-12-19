@@ -213,7 +213,10 @@ or
 ```math
 d\Pi =  V_t dt + \frac{1}{2}\sigma^2 S^2 V_{SS} dt
 ```
-
+i.e.
+```math
+d\Pi =  \left(V_t + \frac{1}{2}\sigma^2 S^2 V_{SS}\right) dt
+```
 
 *TODO*
 then construct delta hedged portfolio Pi = V - Delta*S

@@ -186,6 +186,25 @@ Here for the rebalancing term - this is done through self-financing where you sh
 
 In another way to interpret this - in an instant between $[t,t+dt]$, at time $t$ we are Delta hedged using $\Delta t$ shares of stock, that amount of shares will not change in an instant. After time $dt$ at time $t + dt$, stock value changed by $dS$, option value changed by $dV$, hence my PnL is just simply $dV - \Delta tdS$.
 
+Now we can finally piece the puzzles together, we know:
+
+```math
+d\Pi = dV - \Delta_t dS
+```
+```math
+dV = \left(V_t + \mu S V_S + \frac{1}{2}\sigma^2 S^2 V_{SS}\right) dt + \sigma S V_S dW_t
+```
+```math
+\Delta = Vs
+```
+```math
+dS = \mu S \, dt + \sigma S \, dW_t
+```
+so we get:
+```math
+d\Pi =  \left(V_t + \mu S V_S + \frac{1}{2}\sigma^2 S^2 V_{SS}\right) dt + \sigma S V_S dW_t - Vs(\mu S \, dt + \sigma S \, dW_t)
+```
+
 
 *TODO*
 then construct delta hedged portfolio Pi = V - Delta*S

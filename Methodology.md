@@ -146,9 +146,9 @@ Hence we establish a Delta hedged portfolio to mathematically prove that the ran
 
 Once $dWt$ is hedged out, the portfolio $\Pi$ becomes a risk-free portfolio. Under a market of no arbitrage, any risk-free portfolio should yield a risk-free return $r$. In this way we remove the subjective risk preference and real-world expected return $\mu$ and lock in the fair price of an option. 
 
-In reality options are not always Delta hedged, does that void the Q measure?
+**In reality options are not always Delta hedged, does that void the Q measure?**
 The answer is **No** - because the option price is determined by market makers, instead of speculators who do not hedge and take directional bet. Whenever you buy an option from the market makers, that option itself is Delta hedged by the market makers. If the market price is higher than what it is under the Q measure, sell-side banks will just arbitrage by selling the option at the higher price and hedge the Delta, and vice versa.
-So the "cost" of that option is calculated under the Q measure from the sell-side. 
+So the "cost" of that option is calculated under the Q measure from the sell-side. This enforces the **Law of One Price**. 
 
 In real life, it is impossible for market makers to perfectly hedge continuously. In practice the hedge is usually discrete and is done only on a daily basis. This resulted in hedging PnL and model risk the desk will have to manage. Even with these limitations, the Q measure remains the common frame of reference for the entire derivatives world. The more sophisticated models (Local Vol, Heston, SLV) and PnL attributions are all an extension on this framework. 
 
@@ -217,7 +217,6 @@ i.e.
 ```math
 d\Pi =  \left(V_t + \frac{1}{2}\sigma^2 S^2 V_{SS}\right) dt
 ```
-
 **We have just removed the Physical expected return $\mu$ and randomness $dW_t$ from the return of a delta hedged portfolio!!!**
 
 In $\Pi = V - \Delta S$ we shorted $\Delta$ shares of stock. If there is dividend, we need to pay the dividend back to the ones lent us the shares. In a time of $dt$, each share pays $qSdt$ dividend. So the cash outflow of shorting $\Delta$ shares of stock is:
@@ -232,7 +231,7 @@ d\Pi =  (V_t + \frac{1}{2}\sigma^2 S^2 V_{SS} - qSV_S) dt
 
 ## No Arbitrage condition
 
-Assuming there can not be any arbitrage opportunity, a Delta hedged portfolio is risk-free, which means it has to earn the risk-free rate:
+Assuming there can not be any arbitrage opportunity, a Delta hedged portfolio is risk-free, which means it has to earn the risk-free rate ($r$):
 
 ```math
 d\Pi = r\Pi dt
@@ -254,6 +253,26 @@ V_t + \frac{1}{2}\sigma^2 S^2 V_{SS} - qSV_S = rV - rSV_S
 \underbrace{V_t}_{\text{Theta decay}} + \underbrace{(r-q)S V_S}_{\text{Carry: financing cost of holding the } \Delta \text{ shares}} + \underbrace{\frac{1}{2}\sigma^2 S^2 V_{SS}}_{\text{Gamma return}} = rV
 ```
 This describes if you spend $V$ dollar to buy an option and is Delta hedged, the P&L from the risk-free portfolio (Theta + Carry + Gamma) must equal the risk free return as if we deposit that $V$ dollar in the bank and deduct the carry cost of shorting the stock for Delta hedge.
+
+## Feynman-Kac Formula
+
+With the previous in mind, we can now understand that the option value at time 0 need to follow the below，because the value today is really the Risk-Neutral Measure pay off (Q) discounted back using risk-free rate (if having question why we can use risk-free rate without explicitly defining we are delta hedged in the formula, refer to prior section on Delta Hedged Portfolio):
+
+```math
+V_0 = e^{-rT} \mathbb{E}^{\mathbb{Q}}[\text{Payoff}(S_T)]
+```
+
+where
+
+```math
+\mathbb{E}^{\mathbb{Q}}[S_T] = F = S_0 e^{(r-q)T}
+```
+
+We can jump to the next section already with the above in mind. But for fun let's prove the above mathematically. This is the Feynman-Kac Formula, which is the bridge that shows why pricing a derivative by solving the Blakc-Scholes PDE yields the exact same value as taking a discounted risk-neutral expectation vis Monte Carlo simulation.
+
+
+
+
 
 
 

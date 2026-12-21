@@ -20,6 +20,10 @@ C = p \times (120 - 100) = 0.6 \times 20 = 12
 
 I think it is worth to address some of the basics below on the two parallel universes, Physical measure (P) and Risk Neutral measure (Q).
 
+In just a few words: Risk neutral measure (Q) is really a parallel universe created for ease of calculation. In physical world (i.e. Physical measure P), we usually apply a risk premium to risky asset such as stocks. For example, usually we would see in a world with risk-free rate of 5%, a stock is expected to return 11%. This means the stock has a risk premium of 6%. So if stock is $100 now, it is expected to be $111.
+
+That 6% is assumed to be nil in Q. Instead in Q it is expected the stock will be $105. The risk premium is not reflected in return, but instead reflected in the probabilities of the stock going up or down. As demonstrated in the example above. Q is only good for pricing. When it comes to risk management, PnL forecasting, we have to still use P.
+
 ## Geometric Brownian Motion (GBM)
 
 Let's start with a main assumption of BSM, **Geometric Brownian Motion (GBM)** which is an SDE chosen to model the spot price:
@@ -261,21 +265,54 @@ With the previous in mind, we can now understand that the option value at time 0
 ```math
 V_0 = e^{-rT} \mathbb{E}^{\mathbb{Q}}[\text{Payoff}(S_T)]
 ```
-
 where
-
 ```math
 \mathbb{E}^{\mathbb{Q}}[S_T] = F = S_0 e^{(r-q)T}
 ```
 
 We can jump to the next section already with the above in mind. But for fun let's prove the above mathematically. This is the Feynman-Kac Formula, which is the bridge that shows why pricing a derivative by solving the Blakc-Scholes PDE yields the exact same value as taking a discounted risk-neutral expectation vis Monte Carlo simulation.
 
+we can write the option value expectation at time $t$ as:
+```math
+V(S_t, t) = e^{-r(T-t)} \mathbb{E}_t^{\mathbb{Q}}[\text{Payoff}(S_T)]
+```
+or the present value of that option at time 0 as:
+
+```math
+\tilde{V}_t \equiv e^{-rt} V(S_t, t) = e^{-rT} \mathbb{E}_t^{\mathbb{Q}}[\text{Payoff}(S_T)]
+```
+where:
+```math
+\tilde{V}_t \equiv e^{-rt} V_t
+```
+
+for a small change in $\tilde{V}_t$ we can write it as a standard SDE:
+
+```math
+d\tilde{V}_t = (\text{Drift}) dt + (\text{Diffusion}) dW_t
+```
+
+$\tilde{V}_t$ is called a Martingale, where the best guess of its future value is just its value today given everything you know today. (e.g. You have earned $20 now. Flipping a coin and you earn $10 for head and lose $10 for tail, your holding is expected to follow a flat trend, which means the process is a Martingale).
+
+So since $\tilde{V}_t$ is a Martingale and is not expected to go either up or down, and $dW_t$ has an expected value of $0$, $d\tilde{V}_t$ must have a drift of $0$. i.e. $\mathbb{E}_t[d\tilde{V}_t] = 0$
+
+Recall our conclusion in Itô's Lemma where:
+
+```math
+dV = \left(V_t + \mu S V_S + \frac{1}{2}\sigma^2 S^2 V_{SS}\right) dt + \sigma S V_S dW_t
+```
+
+so we know:
+
+
+```math
+d\left(e^{-rt}V\right) = e^{-rt}\left(-rV + V_t + (r-q)S\,V_S + \tfrac{1}{2}\sigma^2 S^2 V_{SS}\right)dt + e^{-rt}\,\sigma S\,V_S\,dW_t^{\mathbb{Q}}
+```
 
 
 
-
-
-
+TODO:
+why stock can be deemed returning risk free under Q measure?
 
 # Behind the Codes
 A recap on the very simple European option payoff at time T:

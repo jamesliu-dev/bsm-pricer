@@ -296,17 +296,37 @@ $\tilde{V}_t$ is called a Martingale, where the best guess of its future value i
 
 So since $\tilde{V}_t$ is a Martingale and is not expected to go either up or down, and $dW_t$ has an expected value of $0$, $d\tilde{V}_t$ must have a drift of $0$. i.e. $\mathbb{E}_t[d\tilde{V}_t] = 0$
 
-Recall our conclusion in Itô's Lemma where:
+Per Ito's Lemma:
 
 ```math
-dV = \left(V_t + \mu S V_S + \frac{1}{2}\sigma^2 S^2 V_{SS}\right) dt + \sigma S V_S dW_t
+df = f_t\,dt + f_S\,dS_t + 0.5\,f_{SS}\,(dS_t)^2
+```
+where:
+
+```math
+f_t = (e^{-rt})_t\,V + e^{-rt}\,V_t = e^{-rt}\left(-rV + V_t\right)
+```
+```math
+f_S = e^{-rt}\,V_S
+```
+```math
+f_{SS} = e^{-rt}\,V_{SS}
+```
+And we know
+
+```math
+dS_t = (r-q)\,S_t\,dt + \sigma S_t\,dW_t^{\mathbb{Q}}, \qquad (dS_t)^2 = \sigma^2 S_t^2\,dt
 ```
 
-so we know:
-
+We get:
 
 ```math
 d\left(e^{-rt}V\right) = e^{-rt}\left(-rV + V_t + (r-q)S\,V_S + \tfrac{1}{2}\sigma^2 S^2 V_{SS}\right)dt + e^{-rt}\,\sigma S\,V_S\,dW_t^{\mathbb{Q}}
+```
+We know $(-rV + V_t + (r-q)S\,V_S + \tfrac{1}{2}\sigma^2 S^2 V_{SS}\right)$ has to be 0, and moving $-rV$ to the right, we have:
+
+```math
+V_t + (r-q)\,S\,V_S + 0.5\,\sigma^2 S^2 V_{SS} = rV
 ```
 
 

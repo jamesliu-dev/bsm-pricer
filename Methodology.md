@@ -329,11 +329,18 @@ We know $(-rV + V_t + (r-q)S\,V_S + \tfrac{1}{2}\sigma^2 S^2 V_{SS})$ has to be 
 ```math
 V_t + (r-q)\,S\,V_S + 0.5\,\sigma^2 S^2 V_{SS} = rV
 ```
+**This is exactly the Black-Scholes PDE.**
+
+## Deduction of the Black-Scholes-Merton Formula
 
 
 
-TODO:
-why stock can be deemed returning risk free under Q measure?
+
+
+
+
+
+
 
 # Behind the Codes
 A recap on the very simple European option payoff at time T:

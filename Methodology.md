@@ -304,7 +304,7 @@ df = f_t\,dt + f_S\,dS_t + 0.5\,f_{SS}\,(dS_t)^2
 where:
 
 ```math
-f_t = (e^{-rt})_t\,V + e^{-rt}\,V_t = e^{-rt}\left(-rV + V_t\right)
+f_t = (e^{-rt})_t\,V + e^{-rt}\,V_t = \left(-r\,e^{-rt}\right)V + e^{-rt}\,V_t = e^{-rt}\left(-rV + V_t\right)
 ```
 ```math
 f_S = e^{-rt}\,V_S
@@ -323,7 +323,8 @@ We get:
 ```math
 d\left(e^{-rt}V\right) = e^{-rt}\left(-rV + V_t + (r-q)S\,V_S + \tfrac{1}{2}\sigma^2 S^2 V_{SS}\right)dt + e^{-rt}\,\sigma S\,V_S\,dW_t^{\mathbb{Q}}
 ```
-We know $(-rV + V_t + (r-q)S\,V_S + \tfrac{1}{2}\sigma^2 S^2 V_{SS}\right)$ has to be 0, and moving $-rV$ to the right, we have:
+
+We know $(-rV + V_t + (r-q)S\,V_S + \tfrac{1}{2}\sigma^2 S^2 V_{SS})$ has to be 0, and moving $-rV$ to the right, we have:
 
 ```math
 V_t + (r-q)\,S\,V_S + 0.5\,\sigma^2 S^2 V_{SS} = rV

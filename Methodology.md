@@ -64,6 +64,8 @@ f(s+u) = f(s) + f(u)
 which means $\mathrm{Var}(W_t)$ scales linearly with time, i.e. $f(t) = c \times t$. $c$ is further defined as just 1 because the existence of $\sigma$ in GBM which carries all the scaling. This important to keep in mind as we later refer back to BSM in Itô's Lemma.
 
 ## Itô's Lemma 
+Itô's Lemma is really just Taylor Expansion applied on GBM witha filter on the order of magnitude.
+
 Option price can be deemed as a function $V(S,t)$ of Spot price $S$ and time $t$. We apply Taylor Expansion on the function:
 
 ```math
@@ -333,9 +335,58 @@ V_t + (r-q)\,S\,V_S + \frac{1}{2}\,\sigma^2 S^2 V_{SS} = rV
 
 ## Deduction of the Black-Scholes-Merton Formula
 
+In P measure, we know:
+
+```math
+dS_t = (\mu - q) S_t dt + \sigma S_t dW_t
+```
+
+In Q measure, we know:
+```math
+dS_t = (r - q) S_t dt + \sigma S_t dW_t
+```
+and 
+```math
+\frac{dS_t}{S_t} = (r - q) dt + \sigma dW_t^{\mathbb{Q}}
+```
+We know Itô's formula is:
+```math
+df = f'(S_t) dS_t + \frac{1}{2} f''(S_t) (dS_t)^2
+```
+We apply this on $\ln S_t$:
+```math
+d(\ln S_t) = \frac{1}{S_t} \left((r - q) S_t dt + \sigma S_t dW_t^{\mathbb{Q}}\right) + \frac{1}{2} \left(-\frac{1}{S_t^2}\right) \left(\sigma^2 S_t^2 dt\right)
+```
+- $f'(S_t) = \frac{1}{S_t}$
+- $f''(S_t) = -\frac{1}{S_t^2}$
+- $(dS_t)^2 = \sigma^2 S_t^2 (dW_t^{\mathbb{Q}})^2 = \sigma^2 S_t^2 dt$ (we remove any term that has an order of magnitude less than $dt$)
+
+We can rewrite to:
+```math
+d(\ln S_t) = \left(r - q - \frac{1}{2}\sigma^2\right) dt + \sigma dW_t^{\mathbb{Q}}
+```
+Our ultimate goal is to calculate option price:
+
+```math
+C = DF \cdot \mathbb{E}^{\mathbb{Q}}[\max(S_T - K, 0)]
+```
+```math
+P = DF \cdot \mathbb{E}^{\mathbb{Q}}[\max(K - S_T, 0)]
+```
+So to calculate this, we need to know what does $S_T$ looks like at time $T$. We now have the instantaneous change $d(\ln S_t)$, so we need to integrate all the small cahnges from $t = 0$ to $T$ to recover $S_T$.
+
+Why can't we just integrate $d(S_t)$? You can try：
+
+```math
+S_T - S_0 = \color{red}{\int_0^T (r - q) S_t dt + \int_0^T \sigma S_t dW_t^{\mathbb{Q}}}
+```
+You'll see we indeed land on $S_T - S_0$ on the left side, but the the problem is that **the unknown $S_t$ also appears inside the integrals on the right**, so it doesn't give you $S_T$. This is why we have to resort to $d(\ln S_t)$ and calculates in the following:
 
 
-TODO Ln(S)
+
+
+
+TODO Ln(S) integral
 
 
 

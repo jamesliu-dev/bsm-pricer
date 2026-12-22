@@ -386,6 +386,31 @@ You'll see we indeed land on $S_T - S_0$ on the left side, but the the problem i
 \ln S_T - \ln S_0 = \ln \frac{S_T}{S_0} = \int_0^T \left(r - q - \frac{1}{2}\sigma^2\right) dt + \int_0^T \sigma dW_t^{\mathbb{Q}} = \left(r - q - \frac{1}{2}\sigma^2\right) T + \sigma W_T^{\mathbb{Q}}
 ```
 
+Brownian motion at time $T$ is normally distributed with $W_T^{\mathbb{Q}} \sim \mathcal{N}(0, T)$. Hence it can be rewritten as $\sqrt{T} Z$ where $Z \sim \mathcal{N}(0, 1)$. We can also take the EXP on both sides:
+
+```math
+S_T = S_0 \exp\left((r - q)T - \frac{1}{2}\sigma^2 T + \sigma\sqrt{T} Z\right)
+```
+
+From this step we can make several observationas and identify some BIG assumptions of BSM:
+
+Assumptions:
+- $\Sigma$, i.e. volatility, is deemed as a constant here while we know it is constantly changing in real life. When spot goes down usually Vol goes up. If we are to graph the volatility skew, essentially what we would derive from this assumption is a straight flat line! In reality vol definitely does not behave like that and there is volatility skew/smile.
+
+This is mitigated with models such as Local Vol and Stochastic Vol, which I will touch on in later projects.
+
+- The Log return of $S_T$，i.e. $\ln \frac{S_T}{S_0}$, follows a normal distribution. The return of $S_T$ follows lognormal distribution. In reality stocks usually behave a fatter tail with extreme ups and downs happen much more often than what we would expected under normal distribution. For example:
+
+Let's say SPX has an annualized vol of 20% (hence a daily vol of $\frac{\sigma_{\text{annual}}}{\sqrt{252}} = \frac{20\%}{15.87} \approx 1.26\%$). I am overstating here since in reality the vol is even lower. As per normal distribution expected, the below **actual** single day move probability is calcualted as:
+
+| Date | SPX one-day move | In $\sigma$ | Expected once every ... under Normal Distribution |
+|---|---|---|---|
+| 2008-10-13 | +11.6% | $8.7\sigma$ | ~$10^{15}$ years |
+| 2008-10-28 | +10.8% | $8.1\sigma$ | ~$10^{13}$ years |
+| 2020-03-24 | +9.4% | $7.1\sigma$ | ~$10^{10}$ years |
+| 2025-04-09 | +9.5% | $7.2\sigma$ | ~$10^{10}$ years |
+
+The life of the universe is $1.4 \times 10^{10}$, and the above happened within 20 years.
 
 
 

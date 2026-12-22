@@ -395,7 +395,7 @@ S_T = S_0 \exp\left((r - q)T - \frac{1}{2}\sigma^2 T + \sigma\sqrt{T} Z\right)
 From this step we can make several observationas and identify some BIG assumptions of BSM:
 
 Assumptions:
-- $\Sigma$, i.e. volatility, is deemed as a constant here while we know it is constantly changing in real life. When spot goes down usually Vol goes up. If we are to graph the volatility skew, essentially what we would derive from this assumption is a straight flat line! In reality vol definitely does not behave like that and there is volatility skew/smile.
+- $\sigma$, i.e. volatility, is deemed as a constant here while we know it is constantly changing in real life. When spot goes down usually Vol goes up. If we are to graph the volatility skew, essentially what we would derive from this assumption is a straight flat line! In reality vol definitely does not behave like that and there is volatility skew/smile.
 
 This is mitigated with models such as Local Vol and Stochastic Vol, which I will touch on in later projects.
 
@@ -410,11 +410,11 @@ Let's say SPX has an annualized vol of 20% (hence a daily vol of $\frac{\sigma_{
 | 2020-03-24 | +9.4% | $7.1\sigma$ | ~ $10^{10}$ years |
 | 2025-04-09 | +9.5% | $7.2\sigma$ | ~ $10^{10}$ years |
 
-The life of the universe is $1.4 \times 10^{10}$, and the above happened within 20 years.
+The life of the universe is $1.4 \times 10^{10}$ years, and the above happened within 20 years.
 
 
 
-TODO Ln(S) integral
+TODO write as Foward price
 
 
 

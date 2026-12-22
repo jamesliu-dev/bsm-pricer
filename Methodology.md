@@ -405,10 +405,10 @@ Let's say SPX has an annualized vol of 20% (hence a daily vol of $\frac{\sigma_{
 
 | Date | SPX one-day move | In $\sigma$ | Expected once every ... under Normal Distribution |
 |---|---|---|---|
-| 2008-10-13 | +11.6% | $8.7\sigma$ | ~$10^{15}$ years |
-| 2008-10-28 | +10.8% | $8.1\sigma$ | ~$10^{13}$ years |
-| 2020-03-24 | +9.4% | $7.1\sigma$ | ~$10^{10}$ years |
-| 2025-04-09 | +9.5% | $7.2\sigma$ | ~$10^{10}$ years |
+| 2008-10-13 | +11.6% | $8.7\sigma$ | ~ $10^{15}$ years |
+| 2008-10-28 | +10.8% | $8.1\sigma$ | ~ $10^{13}$ years |
+| 2020-03-24 | +9.4% | $7.1\sigma$ | ~ $10^{10}$ years |
+| 2025-04-09 | +9.5% | $7.2\sigma$ | ~ $10^{10}$ years |
 
 The life of the universe is $1.4 \times 10^{10}$, and the above happened within 20 years.
 

@@ -383,7 +383,7 @@ S_T - S_0 = \color{red}{\int_0^T (r - q) S_t dt + \int_0^T \sigma S_t dW_t^{\mat
 You'll see we indeed land on $S_T - S_0$ on the left side, but the the problem is that **the unknown $S_t$ also appears inside the integrals on the right**, so it doesn't give you $S_T$. This is why we have to resort to $d(\ln S_t)$ and calculates in the following:
 
 ```math
-\ln S_T - \ln S_0 = \frac{\ln S_T}{\ln S_0} = \int_0^T \left(r - q - \frac{1}{2}\sigma^2\right) dt + \int_0^T \sigma dW_t^{\mathbb{Q}} = \left(r - q - \frac{1}{2}\sigma^2\right) T + \sigma W_T^{\mathbb{Q}}
+\ln S_T - \ln S_0 = \ln \frac{S_T}{S_0} = \int_0^T \left(r - q - \frac{1}{2}\sigma^2\right) dt + \int_0^T \sigma dW_t^{\mathbb{Q}} = \left(r - q - \frac{1}{2}\sigma^2\right) T + \sigma W_T^{\mathbb{Q}}
 ```
 
 

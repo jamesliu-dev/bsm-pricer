@@ -413,6 +413,14 @@ Let's say SPX has an annualized vol of 20% (hence a daily vol of $\frac{\sigma_{
 The life of the universe is $1.4 \times 10^{10}$ years, and the above happened within 20 years.
 
 
+Since $e^{A+B} = e^A \cdot e^B$, we can rewrite the formula to reflect Forward $F$ as $S_0 e^{(r-q)T}$:
+
+```math
+S_T = \underbrace{S_0 e^{(r-q)T}}_{F} \cdot \exp\left(-\frac{1}{2}\sigma^2 T + \sigma\sqrt{T} Z\right), \quad Z \sim \mathcal{N}(0, 1)
+```
+In real life a desk usually based their pricing based on Forward $F$ and Dsicount Factor $DF = e^{(r-q)T}$. This is due to a stock distribute its dividend discretely, instead of continuously. There is also borrow/repo rate that need to be considered on top of risk-free rate $r$. All of that can be defined in the scope of $F$ (for example $F = (S_0 - \mathrm{PV}(\text{Divs})) e^{rT}$ to consider discrete dividend).
+
+
 
 TODO write as Foward price
 

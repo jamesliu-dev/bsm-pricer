@@ -1,4 +1,7 @@
 # Methodology
+*I told my girlfriend I'm a Black-Scholes kind of guy: calm, with constant volatility.*
+*She said, "Then explain your smile."*
+
 This essay serves as the backbone of this project.
 
 # A Few Words on Risk Neutrality 
@@ -446,6 +449,10 @@ i.e.
 ```math
 S_T = F \exp\left(-\frac{1}{2}\sigma^2 T + \sigma\sqrt{T} Z\right)
 ```
+$Z$ stands for the random variable itself, when we are calculating for each possible $Z$, we write it as $z$:
+```math
+S_T(z) = F \exp\left(-\frac{1}{2}\sigma^2 T + \sigma\sqrt{T} z\right)
+```
 
 In real life a desk usually bases its pricing based on Forward $F$ and Dsicount Factor $DF = e^{(r-q)T}$, because a stock distributes its dividend discretely, instead of continuously. There is also borrow/repo rate that need to be considered on top of risk-free rate $r$. All of that can be defined in the scope of $F$ (for example $F = (S_0 - \mathrm{PV}(\text{Divs})) e^{rT}$ to consider discrete dividend).
 
@@ -490,16 +497,27 @@ As of here, it should be very clear that for a call option to have value (i.e. i
 ```math
 P(S_T > K) = P(Z > -d_2) = P(Z < d_2) = N(d_2)
 ```
-
-
-
 Let's also define $d_1$ which we will use later:
 ```math
 \boldsymbol{d_1 = d_2 + \sigma\sqrt{T} = \frac{\ln\left(\frac{F}{K}\right) + \frac{1}{2}\sigma^2 T}{\sigma\sqrt{T}}}
 ```
+Now for a call option, we can write its value now as the integral of all expected payoff, and discounted back:
+```math
+C = DF \int_{-\infty}^{+\infty} \max(S_T(z) - K, 0) \phi(z) dz
+```
 
+with
 
+```math
+\phi(z) = \frac{1}{\sqrt{2\pi}} e^{-\frac{z^2}{2}}, \quad DF = e^{-rT}
+```
+$\phi(z)$ here is just the Probability Density Function for a standard normal distribution, i.e. the height of the bell curve given value of $z$. $d_z$ is a very narrow width of $z$ on the horizontal axis of the bell curve. Mutiplying both and integrating gives us the area under the bell curve, i.e. the probability.
 
+And we know when $z$ is less than $-d_2$ the pay off is $0$, so we can write the lower limit of the integral to $-d_2$:
+
+```math
+C = DF \int_{-d_2}^{+\infty} \max(S_T(z) - K, 0) \phi(z) dz
+```
 
 TODO understand z and integral in Claude
 

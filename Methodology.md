@@ -391,9 +391,33 @@ Brownian motion at time $T$ is normally distributed with $W_T^{\mathbb{Q}} \sim 
 ```math
 S_T = S_0 \exp\left((r - q)T - \frac{1}{2}\sigma^2 T + \sigma\sqrt{T} Z\right)
 ```
+One note on rewriting $W_T^{\mathbb{Q}} \sim \mathcal{N}(0, T)$ as $\sqrt{T} Z$ with $Z \sim \mathcal{N}(0, 1)$. We implement the standard normal distribution $Z$ for convience (mean = 1, variance = std dev = 1). IF we backtest it and we can see see it still yields $T$ as the variance.
 
-From this step we can make several observationas and identify some BIG assumptions of BSM:
+```math
+\mathop{\mathrm{Var}}(\sqrt{T} Z) = (\sqrt{T})^2 \cdot \mathop{\mathrm{Var}}(Z) = T \cdot 1 = T
+```
+This is also what the "Square-Root-of-Time Rule" comes from in finance, which says volatility scales with the square root of the time horizon, while varaince scales linearly with time:
 
+```math
+\sigma_T = \sigma_1 \sqrt{T}
+```
+
+- $\sigma_1$: volatility of the one-period (e.g. daily) log return
+- $T$: number of periods
+- $\sigma_T$: volatility of the $T$-period log return
+
+This has the below application
+
+- Daily volatility $\times \sqrt{252}$ = annualized volatility;
+```math
+\sigma_{\text{annual}} = 1\% \times \sqrt{252} \approx 15.87\%
+```
+This is the trader's "rule of 16": 16% annualised vol is about a 1% daily standard deviation.
+
+- 1-day VaR $\times \sqrt{10} \approx$ 10-day VaR;
+- The $\sigma\sqrt{T}$ in the denominator of the BSM formula.
+
+As of here we can also make several observationas and identify some BIG assumptions of BSM:
 Assumptions:
 - $\sigma$, i.e. volatility, is deemed as a constant here while we know it is constantly changing in real life. When spot goes down usually Vol goes up. If we are to graph the volatility skew, essentially what we would derive from this assumption is a straight flat line! In reality vol definitely does not behave like that and there is volatility skew/smile.
 
@@ -412,13 +436,65 @@ Let's say SPX has an annualized vol of 20% (hence a daily vol of $\frac{\sigma_{
 
 The life of the universe is $1.4 \times 10^{10}$ years, and the above happened within 20 years.
 
-
 Since $e^{A+B} = e^A \cdot e^B$, we can rewrite the formula to reflect Forward $F$ as $S_0 e^{(r-q)T}$:
 
 ```math
 S_T = \underbrace{S_0 e^{(r-q)T}}_{F} \cdot \exp\left(-\frac{1}{2}\sigma^2 T + \sigma\sqrt{T} Z\right), \quad Z \sim \mathcal{N}(0, 1)
 ```
-In real life a desk usually based their pricing based on Forward $F$ and Dsicount Factor $DF = e^{(r-q)T}$. This is due to a stock distribute its dividend discretely, instead of continuously. There is also borrow/repo rate that need to be considered on top of risk-free rate $r$. All of that can be defined in the scope of $F$ (for example $F = (S_0 - \mathrm{PV}(\text{Divs})) e^{rT}$ to consider discrete dividend).
+
+i.e.
+```math
+S_T = F \exp\left(-\frac{1}{2}\sigma^2 T + \sigma\sqrt{T} Z\right)
+```
+
+In real life a desk usually bases its pricing based on Forward $F$ and Dsicount Factor $DF = e^{(r-q)T}$. This is due to a stock distribute its dividend discretely, instead of continuously. There is also borrow/repo rate that need to be considered on top of risk-free rate $r$. All of that can be defined in the scope of $F$ (for example $F = (S_0 - \mathrm{PV}(\text{Divs})) e^{rT}$ to consider discrete dividend).
+
+For a call to receive a payoff at expiry, we need $S_T>K$, i.e.
+```math
+F \exp\left(-\frac{1}{2}\sigma^2 T + \sigma\sqrt{T} Z\right) > K
+```
+Divide both sides by $F$. Since $F$ is positive, the inequality direction is unchanged:
+
+```math
+\exp\left(-\frac{1}{2}\sigma^2 T + \sigma\sqrt{T} Z\right) > \frac{K}{F}
+```
+
+Take $\ln$ of both sides. Since $\ln$ is increasing, the direction is again unchanged:
+
+```math
+-\frac{1}{2}\sigma^2 T + \sigma\sqrt{T} Z > \ln\left(\frac{K}{F}\right) = -\ln\left(\frac{F}{K}\right)
+```
+Move the constant term to the right-hand side:
+
+```math
+\sigma\sqrt{T} Z > -\ln\left(\frac{F}{K}\right) + \frac{1}{2}\sigma^2 T
+```
+Divide both sides by the positive term to get:
+
+```math
+Z > -\frac{\ln\left(\frac{F}{K}\right) - \frac{1}{2}\sigma^2 T}{\sigma\sqrt{T}}
+```
+
+**Now we give a name to the right side of the equation, $d_2$
+```math
+\boldsymbol{d_2 = \frac{\ln\left(\frac{F}{K}\right) - \frac{1}{2}\sigma^2 T}{\sigma\sqrt{T}}}
+```
+which means:
+```math
+Z > -d_2
+```
+As of here, it should be very clear that for a call option to have value (i.e. in-the-money), $Z$ needs to be larger than $-d_2$. So later when we calculate $\boldsymbol{N(d_2)}$, it is really just **the risk-neutral probability of being exercised (ITM) at expiry**. 
+```math
+P(S_T > K) = P(Z > -d_2) = P(Z < d_2) = N(d_2)
+```
+
+
+
+Let's also define $d_1$ which we will use later:
+```math
+\boldsymbol{d_1 = d_2 + \sigma\sqrt{T} = \frac{\ln\left(\frac{F}{K}\right) + \frac{1}{2}\sigma^2 T}{\sigma\sqrt{T}}}
+```
+
 
 
 

@@ -501,7 +501,7 @@ Let's also define $d_1$ which we will use later:
 
 
 
-TODO write as Foward price
+TODO understand z and integral in Claude
 
 
 

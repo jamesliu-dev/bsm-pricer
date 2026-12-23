@@ -418,7 +418,7 @@ This is the trader's "rule of 16": 16% annualised vol is about a 1% daily standa
 - The $\sigma\sqrt{T}$ in the denominator of the BSM formula.
 
 As of here we can also make several observationas and identify some BIG assumptions of BSM:
-Assumptions:
+
 - $\sigma$, i.e. volatility, is deemed as a constant here while we know it is constantly changing in real life. When spot goes down usually Vol goes up. If we are to graph the volatility skew, essentially what we would derive from this assumption is a straight flat line! In reality vol definitely does not behave like that and there is volatility skew/smile.
 
 This is mitigated with models such as Local Vol and Stochastic Vol, which I will touch on in later projects.
@@ -447,7 +447,7 @@ i.e.
 S_T = F \exp\left(-\frac{1}{2}\sigma^2 T + \sigma\sqrt{T} Z\right)
 ```
 
-In real life a desk usually bases its pricing based on Forward $F$ and Dsicount Factor $DF = e^{(r-q)T}$. This is due to a stock distribute its dividend discretely, instead of continuously. There is also borrow/repo rate that need to be considered on top of risk-free rate $r$. All of that can be defined in the scope of $F$ (for example $F = (S_0 - \mathrm{PV}(\text{Divs})) e^{rT}$ to consider discrete dividend).
+In real life a desk usually bases its pricing based on Forward $F$ and Dsicount Factor $DF = e^{(r-q)T}$, because a stock distributes its dividend discretely, instead of continuously. There is also borrow/repo rate that need to be considered on top of risk-free rate $r$. All of that can be defined in the scope of $F$ (for example $F = (S_0 - \mathrm{PV}(\text{Divs})) e^{rT}$ to consider discrete dividend).
 
 For a call to receive a payoff at expiry, we need $S_T>K$, i.e.
 ```math
@@ -462,7 +462,10 @@ Divide both sides by $F$. Since $F$ is positive, the inequality direction is unc
 Take $\ln$ of both sides. Since $\ln$ is increasing, the direction is again unchanged:
 
 ```math
--\frac{1}{2}\sigma^2 T + \sigma\sqrt{T} Z > \ln\left(\frac{K}{F}\right) = -\ln\left(\frac{F}{K}\right)
+-\frac{1}{2}\sigma^2 T + \sigma\sqrt{T} Z > \ln\left(\frac{K}{F}\right)
+```
+```math
+-\frac{1}{2}\sigma^2 T + \sigma\sqrt{T} Z > -\ln\left(\frac{F}{K}\right)
 ```
 Move the constant term to the right-hand side:
 
@@ -475,11 +478,11 @@ Divide both sides by the positive term to get:
 Z > -\frac{\ln\left(\frac{F}{K}\right) - \frac{1}{2}\sigma^2 T}{\sigma\sqrt{T}}
 ```
 
-**Now we give a name to the right side of the equation, $d_2$
+**Now we give a name to the right side of the equation, $d_2$**
 ```math
 \boldsymbol{d_2 = \frac{\ln\left(\frac{F}{K}\right) - \frac{1}{2}\sigma^2 T}{\sigma\sqrt{T}}}
 ```
-which means:
+which means our prior equation is:
 ```math
 Z > -d_2
 ```

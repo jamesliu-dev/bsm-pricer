@@ -336,7 +336,7 @@ V_t + (r-q)\,S\,V_S + \frac{1}{2}\,\sigma^2 S^2 V_{SS} = rV
 ```
 **This is exactly the Black-Scholes PDE.**
 
-## Black-Scholes-Merton Formula
+# Black-Scholes-Merton Formula
 
 In P measure, we know:
 

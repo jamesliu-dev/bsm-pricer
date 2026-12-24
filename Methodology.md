@@ -336,7 +336,7 @@ V_t + (r-q)\,S\,V_S + \frac{1}{2}\,\sigma^2 S^2 V_{SS} = rV
 ```
 **This is exactly the Black-Scholes PDE.**
 
-## Deduction of the Black-Scholes-Merton Formula
+## Black-Scholes-Merton Formula
 
 In P measure, we know:
 
@@ -519,23 +519,70 @@ And we know when $z$ is less than $-d_2$ the pay off is $0$, so we can write the
 C = DF \int_{-d_2}^{+\infty} \max(S_T(z) - K, 0) \phi(z) dz
 ```
 
-TODO understand z and integral in Claude
-
-
-
-
-
-
-# Behind the Codes
-A recap on the very simple European option payoff at time T:
-
+Now we can split the integral into two parts:
 ```math
-\text{Call payoff} = (S_T - K)^+ = \max(S_T - K, 0)
-```
-```math
-\text{Put payoff} = (K - S_T)^+ = \max(K - S_T, 0)
+C = DF \left( \underbrace{\int_{-d_2}^{+\infty} S_T(z) \phi(z) dz}_{I_1} - K \underbrace{\int_{-d_2}^{+\infty} \phi(z) dz}_{I_2} \right)
 ```
 
+$I_2$ can be written as below, because normal distribution is symmetrical, so the area of integrating from $-d_2$ to $+\infty$, is equavalent to integrating from $-\infty$ to $d_2$.
+
+```math
+I_2 = P(Z > -d_2) = P(Z < d_2) = N(d_2)
+```
+
+For $I_1$, we know:
+```math
+S_T(z) = F \exp\left(-\frac{1}{2}\sigma^2 T + \sigma\sqrt{T} z\right), \quad \phi(z) = \frac{1}{\sqrt{2\pi}} e^{-\frac{z^2}{2}}
+```
+Plug into $I_1$:
+```math
+I_1 = F \int_{-d_2}^{+\infty} e^{-\frac{1}{2}\sigma^2 T + \sigma\sqrt{T}z} \cdot \frac{1}{\sqrt{2\pi}} e^{-\frac{z^2}{2}} dz
+```
+Combine the two exponents and factor out $-\frac{1}{2}$:
+```math
+I_1 = F \int_{-d_2}^{+\infty} \frac{1}{\sqrt{2\pi}} \exp\left[-\frac{1}{2}\left(z^2 - 2\sigma\sqrt{T}z + \sigma^2 T\right)\right] dz
+```
+The expression in parentheses is exactly the perfect square $(z - \sigma\sqrt{T})^2$:
+```math
+I_1 = F \int_{-d_2}^{+\infty} \frac{1}{\sqrt{2\pi}} \exp\left[-\frac{1}{2}(z - \sigma\sqrt{T})^2\right] dz
+```
+Let
+
+```math
+u = z - \sigma\sqrt{T}, \quad du = dz
+```
+The lower limit of integration changes too. When $z$ equals $-d_2$:
+
+```math
+u = -d_2 - \sigma\sqrt{T} = -(d_2 + \sigma\sqrt{T}) = -d_1
+```
+
+The upper limit is still $+\infty$. So:
+
+```math
+I_1 = F \int_{-d_1}^{+\infty} \phi(u) du
+```
+Again, because normal distribution is symmetrical, so the area of integrating from $-d_1$ to $+\infty$, is equavalent to integrating from $-\infty$ to $d_1$.
+
+```math
+I_1 = F N(d_1)
+```
+We land on:
+```math
+C = DF \left[ F N(d_1) - K N(d_2) \right]
+```
+with 
+```math
+DF \cdot F = e^{-rT} \cdot S_0 e^{(r-q)T} = S_0 e^{-qT}
+```
+**We arrive at the BSM formula**
+```math
+C = S_0 e^{-qT} N(d_1) - K e^{-rT} N(d_2)
+```
+And for puts ($\text{Put payoff} = (K - S_T)^+ = \max(K - S_T, 0)$ and the integrated area is the other side of what is being used for Call):
+```math
+P = K e^{-rT} N(-d_2) - S_0 e^{-qT} N(-d_1)
+```
 
 
 

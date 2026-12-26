@@ -704,10 +704,10 @@ So:
 ```
 Or 
 ```math
-\boxed{\Delta = \phi e^{-(q+b)T} N(\phi d_1)}
-```
-```math
+\begin{aligned}
+\boxed{\Delta = \phi e^{-(q+b)T} N(\phi d_1)} \\
 \phi = \begin{cases} +1 & \text{call} \\ -1 & \text{put} \end{cases}
+\end{aligned}
 ```
 
 ## Vega

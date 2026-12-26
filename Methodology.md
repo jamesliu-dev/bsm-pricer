@@ -584,7 +584,40 @@ And for puts ($\text{Put payoff} = (K - S_T)^+ = \max(K - S_T, 0)$ and the integ
 P = K e^{-rT} N(-d_2) - S_0 e^{-qT} N(-d_1)
 ```
 
+# Greeks
 
+If we write option value $V$ in one formula with #\phi = +1$ as Call, and #\phi = -1$ as Put:
 
+```math
+V = \phi \left[ S e^{-(q+b)T} N(\phi d_1) - K e^{-rT} N(\phi d_2) \right]
+```
 
+Before deducting the formula for each Greek, there is an important equation to go over first:
+```math
+S e^{-(q+b)T} n(d_1) = K e^{-rT} n(d_2)
+```
+- $n(d_1)$ is the the Probability Density Function for a standard normal distribution, similar to what I defined before as $\phi(z)$. The formula for $n(x)$ is:
+```math
+n(x) = \frac{1}{\sqrt{2\pi}} e^{-\frac{x^2}{2}}
+```
+We know:
+```math
+F = S e^{(r-q-b)T}
+```
 
+```math
+d_1 = \frac{\ln\left(\frac{F}{K}\right) + \frac{1}{2}\sigma^2 T}{\sigma\sqrt{T}}
+```
+
+```math
+d_2 = d_1 - \sigma\sqrt{T} = \frac{\ln\left(\frac{F}{K}\right) - \frac{1}{2}\sigma^2 T}{\sigma\sqrt{T}}
+```
+Now we let $n(d_1)$ divided by $n(d_2)$:
+
+```math
+\begin{aligned}
+\frac{n(d_1)}{n(d_2)} &= \frac{\frac{1}{\sqrt{2\pi}} e^{-\frac{d_1^2}{2}}}{\frac{1}{\sqrt{2\pi}} e^{-\frac{d_2^2}{2}}} \\
+&= e^{-\frac{d_1^2}{2} + \frac{d_2^2}{2}} \\
+&= e^{-\frac{d_1^2 - d_2^2}{2}}
+\end{aligned}
+```

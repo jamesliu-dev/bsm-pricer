@@ -704,6 +704,7 @@ So:
 ```
 Or 
 ```math
+\def\arraystretch{1.5}
 \begin{array}{|c|}
 \hline
 \Delta = \phi \, e^{-(q+b)T} \, N(\phi d_1) \\

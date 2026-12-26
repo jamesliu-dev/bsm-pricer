@@ -704,7 +704,11 @@ So:
 ```
 Or 
 ```math
-\boxed{\Delta = \phi e^{-(q+b)T} N(\phi d_1)}
+\begin{array}{|c|}
+\hline
+\Delta = \phi \, e^{-(q+b)T} \, N(\phi d_1) \\
+\hline
+\end{array}
 ```
 
 ```math

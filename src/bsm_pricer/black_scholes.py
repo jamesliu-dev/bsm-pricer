@@ -67,7 +67,7 @@ def bsm_price(
     sigma = np.asarray(vol, dtype=float)
     q = np.asarray(div_yield, dtype=float)
     b = np.asarray(borrow, dtype=float)
-    opt = np.char.strip(np.char.lower(np.asarray(option_type, dtype=str))) #force option_type to be lower case and strip whitespace
+    opt = np.asanyarray(np.char.strip(np.char.lower(np.asarray(option_type, dtype=str)))) #force option_type to be lower case and strip whitespace
 
     # Validate inputs
     is_valid = np.isin(opt, ["call", "put"])  # True for each valid element

@@ -621,3 +621,93 @@ Now we let $n(d_1)$ divided by $n(d_2)$:
 &= e^{-\frac{d_1^2 - d_2^2}{2}}
 \end{aligned}
 ```
+We know:
+```math
+d_1^2 - d_2^2 = (d_1 - d_2)(d_1 + d_2)
+```
+And:
+```math
+d_1 - d_2 = d_1 - \left(d_1 - \sigma\sqrt{T}\right) = \sigma\sqrt{T}
+```
+```math
+d_1 + d_2 = \frac{2\ln\left(\frac{F}{K}\right)}{\sigma\sqrt{T}}
+```
+Hence:
+```math
+d_1^2 - d_2^2 = \sigma\sqrt{T} \times \frac{2\ln\left(\frac{F}{K}\right)}{\sigma\sqrt{T}} = 2\ln\left(\frac{F}{K}\right)
+```
+S0 we cam deduct:
+```math
+\begin{aligned}
+F n(d_1) &= K n(d_2) \\
+F e^{-rT} n(d_1) &= K e^{-rT} n(d_2) \\
+F e^{-rT} &= S e^{(r-q-b)T} e^{-rT} = S e^{-(q+b)T} \\
+\boxed{S e^{-(q+b)T} n(d_1) = K e^{-rT} n(d_2)}
+\end{aligned}
+```
+## Delta
+We know:
+```math
+C = S e^{-(q+b)T} N(d_1) - K e^{-rT} N(d_2)
+```
+And：
+```math
+d_1 = \frac{\ln\left(\frac{F}{K}\right) + \frac{1}{2}\sigma^2 T}{\sigma\sqrt{T}}
+```
+
+```math
+\ln\left(\frac{F}{K}\right) = \ln\left(\frac{S e^{(r-q-b)T}}{K}\right) = \ln S - \ln K + (r-q-b)T
+```
+
+```math
+d_1 = \frac{\ln S - \ln K + \left(r-q-b+\frac{1}{2}\sigma^2\right)T}{\sigma\sqrt{T}}, \qquad d_2 = d_1 - \sigma\sqrt{T}
+```
+Delta is taking the partial derivative of V with respect to S, so for the first term of Call ($N(d_1)$ is a function of $S$m $(u \cdot v)' = u'v + uv'$):
+```math
+\frac{\partial}{\partial S}\left[S e^{-(q+b)T} N(d_1)\right] = e^{-(q+b)T} N(d_1) + S e^{-(q+b)T} \frac{\partial N(d_1)}{\partial S}
+```
+Because $N'(x) = n(x)$：
+```math
+\frac{\partial N(d_1)}{\partial S} = n(d_1) \frac{\partial d_1}{\partial S}
+```
+For the second term of the call, $K e^{-rT}$ does not ubckyde $S$:
+```math
+\frac{\partial}{\partial S}\left[K e^{-rT} N(d_2)\right] = K e^{-rT} n(d_2) \frac{\partial d_2}{\partial S}
+```
+Both $d_1$ and $d_2$ only have $\ln S$ that contains S, and $\frac{d\ln S}{dS} = \frac{1}{S}$, so:
+```math
+\frac{\partial d_1}{\partial S} = \frac{1}{S\sigma\sqrt{T}}
+```
+
+```math
+\frac{\partial d_2}{\partial S} = \frac{1}{S\sigma\sqrt{T}}
+```
+We arrive at the below after considering everything above:
+```math
+\frac{\partial C}{\partial S} = e^{-(q+b)T} N(d_1) + \left[S e^{-(q+b)T} n(d_1) - K e^{-rT} n(d_2)\right] \frac{1}{S\sigma\sqrt{T}}
+```
+The value in the bracket is 0, so: 
+```math
+\Delta_{\text{call}} = e^{-(q+b)T} N(d_1)
+```
+And based on put-call parity:
+```math
+C - P = S e^{-(q+b)T} - K e^{-rT}
+```
+Differentiate both sides with respect to $S$:
+```math
+\Delta_{\text{call}} - \Delta_{\text{put}} = e^{-(q+b)T}
+```
+So:
+```math
+\Delta_{\text{put}} = e^{-(q+b)T}\left[N(d_1)-1\right] = -e^{-(q+b)T} N(-d_1)
+```
+Or 
+```math
+\boxed{\Delta = \phi e^{-(q+b)T} N(\phi d_1)}
+```
+```math
+\phi = \begin{cases} +1 & \text{call} \\ -1 & \text{put} \end{cases}
+```
+
+## Vega

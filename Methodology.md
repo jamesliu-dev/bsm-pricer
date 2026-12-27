@@ -711,4 +711,19 @@ Or
 \phi = \begin{cases} +1 & \text{call} \\ -1 & \text{put} \end{cases}
 ```
 
-## Vega
+## Gamma
+We take the derivative again on Delta with respect to S (recall $\frac{\partial N(d_1)}{\partial S} = n(d_1) \frac{\partial d_1}{\partial S}$ and $\frac{\partial d_1}{\partial S} = \frac{1}{S\sigma\sqrt{T}}$):
+
+```math
+\Gamma = \phi e^{-(q+b)T} n(\phi d_1) \cdot \phi \frac{\partial d_1}{\partial S} = \color{red}{\frac{e^{-(q+b)T} n(d_1)}{S\sigma\sqrt{T}}}
+```
+
+Note $\phi$ here is squared and become $+1$ no matter it is put or call. The $\phi$ within the Probability Density Function is squared (it is an even function and symmetric with respect to y-axis).
+
+```math
+n(x) = \frac{1}{\sqrt{2\pi}} e^{-\frac{x^2}{2}}
+```
+```math
+(\phi d_1)^2 = \phi^2 d_1^2 = d_1^2
+```
+

@@ -726,4 +726,7 @@ n(x) = \frac{1}{\sqrt{2\pi}} e^{-\frac{x^2}{2}}
 ```math
 (\phi d_1)^2 = \phi^2 d_1^2 = d_1^2
 ```
+This shows Gamma is the same for the same options no matter if it is put or call. 
+
+## Vega
 

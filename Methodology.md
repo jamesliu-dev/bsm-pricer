@@ -454,7 +454,7 @@ $Z$ stands for the random variable itself, when we are calculating for each poss
 S_T(z) = F \exp\left(-\frac{1}{2}\sigma^2 T + \sigma\sqrt{T} z\right)
 ```
 
-In real life a desk usually bases its pricing based on Forward $F$ and uses e^{-(r-q)T}$ to discount back to Spot, because a stock distributes its dividend discretely, instead of continuously. There is also borrow/repo rate that need to be considered on top of risk-free rate $r$. All of that can be defined in the scope of $F$ (for example $F = (S_0 - \mathrm{PV}(\text{Divs})) e^{rT}$ to consider discrete dividend).
+In real life a desk usually bases its pricing based on Forward $F$ and uses $e^{-(r-q)T}$ to discount back to Spot, because a stock distributes its dividend discretely, instead of continuously. There is also borrow/repo rate that need to be considered on top of risk-free rate $r$. All of that can be defined in the scope of $F$ (for example $F = (S_0 - \mathrm{PV}(\text{Divs})) e^{rT}$ to consider discrete dividend).
 
 For a call to receive a payoff at expiry, we need $S_T>K$, i.e.
 ```math

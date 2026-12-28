@@ -394,7 +394,7 @@ Brownian motion at time $T$ is normally distributed with $W_T^{\mathbb{Q}} \sim 
 ```math
 S_T = S_0 \exp\left((r - q)T - \frac{1}{2}\sigma^2 T + \sigma\sqrt{T} Z\right)
 ```
-One note on rewriting $W_T^{\mathbb{Q}} \sim \mathcal{N}(0, T)$ as $\sqrt{T} Z$ with $Z \sim \mathcal{N}(0, 1)$. We implement the standard normal distribution $Z$ for convience (mean = 1, variance = std dev = 1). IF we backtest it and we can see see it still yields $T$ as the variance.
+One note on rewriting $W_T^{\mathbb{Q}} \sim \mathcal{N}(0, T)$ as $\sqrt{T} Z$ with $Z \sim \mathcal{N}(0, 1)$. We implement the standard normal distribution $Z$ for convience (mean = 0, variance = std dev = 1). IF we backtest it and we can see see it still yields $T$ as the variance.
 
 ```math
 \mathop{\mathrm{Var}}(\sqrt{T} Z) = (\sqrt{T})^2 \cdot \mathop{\mathrm{Var}}(Z) = T \cdot 1 = T
@@ -454,7 +454,7 @@ $Z$ stands for the random variable itself, when we are calculating for each poss
 S_T(z) = F \exp\left(-\frac{1}{2}\sigma^2 T + \sigma\sqrt{T} z\right)
 ```
 
-In real life a desk usually bases its pricing based on Forward $F$ and Dsicount Factor $DF = e^{(r-q)T}$, because a stock distributes its dividend discretely, instead of continuously. There is also borrow/repo rate that need to be considered on top of risk-free rate $r$. All of that can be defined in the scope of $F$ (for example $F = (S_0 - \mathrm{PV}(\text{Divs})) e^{rT}$ to consider discrete dividend).
+In real life a desk usually bases its pricing based on Forward $F$ and uses e^{-(r-q)T}$ to discount back to Spot, because a stock distributes its dividend discretely, instead of continuously. There is also borrow/repo rate that need to be considered on top of risk-free rate $r$. All of that can be defined in the scope of $F$ (for example $F = (S_0 - \mathrm{PV}(\text{Divs})) e^{rT}$ to consider discrete dividend).
 
 For a call to receive a payoff at expiry, we need $S_T>K$, i.e.
 ```math

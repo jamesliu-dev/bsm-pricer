@@ -743,13 +743,12 @@ Given $N'(x) = n(x)$ and $d_1$ and $d_2$ are the only two variables include $\si
 ```
 We know $n(x) = \frac{1}{\sqrt{2\pi}} e^{-\frac{x^2}{2}}$, we can write:
 ```math
-n(d_2) = \frac{1}{\sqrt{2\pi}} e^{-\frac{(d_1-\sigma\sqrt{T})^2}{2}} = n(d_1) e^{d_1\sigma\sqrt{T}-\frac{\sigma^2 T}{2}}
+n(d_2) = \frac{1}{\sqrt{2\pi}} e^{-\frac{(d_1-\sigma\sqrt{T})^2}{2}}
 ```
 And because:
 ```math
 -\frac{(d_1-\sigma\sqrt{T})^2}{2} = -\frac{d_1^2-2d_1\sigma\sqrt{T}+\sigma^2 T}{2} = -\frac{d_1^2}{2} + d_1\sigma\sqrt{T} - \frac{\sigma^2 T}{2}
 ```
-
 We can prove:
 ```math
 n(d_2) = \frac{1}{\sqrt{2\pi}} e^{-\frac{(d_1-\sigma\sqrt{T})^2}{2}} = \frac{1}{\sqrt{2\pi}} e^{-\frac{d_1^2}{2} + d_1\sigma\sqrt{T} - \frac{\sigma^2 T}{2}} = n(d_1) e^{d_1\sigma\sqrt{T}-\frac{\sigma^2 T}{2}}

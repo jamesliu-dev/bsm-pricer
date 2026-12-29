@@ -586,7 +586,7 @@ P = K e^{-rT} N(-d_2) - S_0 e^{-qT} N(-d_1)
 
 # Greeks
 
-If we write option value $V$ in one formula with #\phi = +1$ as Call, and #\phi = -1$ as Put:
+If we write option value $V$ in one formula with $\phi = +1$ as Call, and $\phi = -1$ as Put:
 
 ```math
 V = \phi \left[ S e^{-(q+b)T} N(\phi d_1) - K e^{-rT} N(\phi d_2) \right]
@@ -636,7 +636,7 @@ Hence:
 ```math
 d_1^2 - d_2^2 = \sigma\sqrt{T} \times \frac{2\ln\left(\frac{F}{K}\right)}{\sigma\sqrt{T}} = 2\ln\left(\frac{F}{K}\right)
 ```
-S0 we cam deduct:
+So we cam deduct:
 ```math
 \begin{aligned}
 F n(d_1) &= K n(d_2) \\
@@ -670,7 +670,7 @@ Because $N'(x) = n(x)$：
 ```math
 \frac{\partial N(d_1)}{\partial S} = n(d_1) \frac{\partial d_1}{\partial S}
 ```
-For the second term of the call, $K e^{-rT}$ does not ubckyde $S$:
+For the second term of the call, $K e^{-rT}$ does not include $S$:
 ```math
 \frac{\partial}{\partial S}\left[K e^{-rT} N(d_2)\right] = K e^{-rT} n(d_2) \frac{\partial d_2}{\partial S}
 ```
@@ -730,3 +730,58 @@ This shows Gamma is the same for the same options no matter if it is put or call
 
 ## Vega
 
+Again, we know:
+```math
+C = S e^{-(q+b)T} N(d_1) - K e^{-rT} N(d_2)
+```
+```math
+d_1 = \frac{\ln S - \ln K + \left(r-q-b+\frac{1}{2}\sigma^2\right)T}{\sigma\sqrt{T}}, \qquad d_2 = d_1 - \sigma\sqrt{T}
+```
+Given $N'(x) = n(x)$ and $d_1$ and $d_2$ are the only two variables include $\sigma$：
+```math
+\frac{\partial C}{\partial \sigma} = S e^{-(q+b)T} n(d_1) \frac{\partial d_1}{\partial \sigma} - K e^{-rT} n(d_2) \frac{\partial d_2}{\partial \sigma}
+```
+We know $n(x) = \frac{1}{\sqrt{2\pi}} e^{-\frac{x^2}{2}}$, we can prove:
+```math
+n(d_2) = \frac{1}{\sqrt{2\pi}} e^{-\frac{(d_1-\sigma\sqrt{T})^2}{2}} = n(d_1) e^{d_1\sigma\sqrt{T}-\frac{\sigma^2 T}{2}}
+```
+We can rewrite the exponent:
+```math
+d_1\sigma\sqrt{T} - \frac{\sigma^2 T}{2} = \ln\frac{S}{K} + (r-q-b)T
+```
+Hence:
+```math
+n(d_2) = n(d_1) \frac{S}{K} e^{(r-q-b)T}
+```
+Multiply both sides by $K e^{-rT}$:
+```math
+K e^{-rT} n(d_2) = S e^{-(q+b)T} n(d_1)
+```
+Hence we can rewrite the previous $\frac{\partial C}{\partial \sigma}$ equation:
+```math
+\frac{\partial C}{\partial \sigma} = S e^{-(q+b)T} n(d_1) \frac{\partial d_1}{\partial \sigma} - K e^{-rT} n(d_2) \frac{\partial d_2}{\partial \sigma}
+```
+```math
+\frac{\partial C}{\partial \sigma} = S e^{-(q+b)T} n(d_1) \frac{\partial d_1}{\partial \sigma} - S e^{-(q+b)T} n(d_1) \frac{\partial d_2}{\partial \sigma}
+```
+```math
+\frac{\partial C}{\partial \sigma} = S e^{-(q+b)T} n(d_1) \left(\frac{\partial d_1}{\partial \sigma} - \frac{\partial d_2}{\partial \sigma}\right)
+```
+We can simplify:
+```math
+\frac{\partial (d_1-d_2)}{\partial \sigma} = \frac{\partial (\sigma\sqrt{T})}{\partial \sigma} = \sqrt{T} \cdot \frac{\partial \sigma}{\partial \sigma} = \sqrt{T} \cdot 1 = \sqrt{T}
+```
+Finally we conclude:
+```math
+\text{Vega} = \frac{\partial C}{\partial \sigma} = S e^{-(q+b)T} \sqrt{T} n(d_1)
+```
+We know both Put and Call have the same Vega if their terms are identical. The equation confirms that. 
+A math example:
+Say $S=K=100$，$r=5\%$，$q=2\%$，$b=1\%$，$\sigma=20\%$，$T=1$：
+
+- $d_1 = 0.2$，$n(d_1) \approx 0.3910$
+- $\text{Vega} = 100 \times e^{-0.03} \times 1 \times 0.3910 \approx 37.95$
+
+**This is the Vega for $\sigma$ chaning by $1.00$ (100 vol points).** Usually a desk will report Vega in terms of 1 vol point change. So we need to divide the result by 100 and arrive at 0.379. 
+
+##Rho

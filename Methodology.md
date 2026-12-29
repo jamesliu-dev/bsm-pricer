@@ -741,9 +741,18 @@ Given $N'(x) = n(x)$ and $d_1$ and $d_2$ are the only two variables include $\si
 ```math
 \frac{\partial C}{\partial \sigma} = S e^{-(q+b)T} n(d_1) \frac{\partial d_1}{\partial \sigma} - K e^{-rT} n(d_2) \frac{\partial d_2}{\partial \sigma}
 ```
-We know $n(x) = \frac{1}{\sqrt{2\pi}} e^{-\frac{x^2}{2}}$, we can prove:
+We know $n(x) = \frac{1}{\sqrt{2\pi}} e^{-\frac{x^2}{2}}$, we can write:
 ```math
 n(d_2) = \frac{1}{\sqrt{2\pi}} e^{-\frac{(d_1-\sigma\sqrt{T})^2}{2}} = n(d_1) e^{d_1\sigma\sqrt{T}-\frac{\sigma^2 T}{2}}
+```
+And because:
+```math
+-\frac{(d_1-\sigma\sqrt{T})^2}{2} = -\frac{d_1^2-2d_1\sigma\sqrt{T}+\sigma^2 T}{2} = -\frac{d_1^2}{2} + d_1\sigma\sqrt{T} - \frac{\sigma^2 T}{2}
+```
+
+We can prove:
+```math
+n(d_2) = \frac{1}{\sqrt{2\pi}} e^{-\frac{(d_1-\sigma\sqrt{T})^2}{2}} = \frac{1}{\sqrt{2\pi}} e^{-\frac{d_1^2}{2} + d_1\sigma\sqrt{T} - \frac{\sigma^2 T}{2}} = n(d_1) e^{d_1\sigma\sqrt{T}-\frac{\sigma^2 T}{2}}
 ```
 We can rewrite the exponent:
 ```math
@@ -784,4 +793,4 @@ Say $S=K=100$，$r=5\%$，$q=2\%$，$b=1\%$，$\sigma=20\%$，$T=1$：
 
 **This is the Vega for $\sigma$ chaning by $1.00$ (100 vol points).** Usually a desk will report Vega in terms of 1 vol point change. So we need to divide the result by 100 and arrive at 0.379. 
 
-##Rho
+## Rho

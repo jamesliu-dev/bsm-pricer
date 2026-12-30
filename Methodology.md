@@ -791,7 +791,7 @@ C - P = S e^{-(q+b)T} - K e^{-rT}
 \frac{\partial C}{\partial \sigma} - \frac{\partial P}{\partial \sigma} = 0
 ```
 A math example:
-Say $S=K=100$，$r=5\%$，$q=2\%$，$b=1\%$，$\sigma=20\%$，$T=1$：
+Say $S=K=100$, $r=5\%$, $q=2\%$, $b=1\%$, $\sigma=20\%$, $T=1$:
 
 - $d_1 = 0.2$，$n(d_1) \approx 0.3910$
 - $\text{Vega} = 100 \times e^{-0.03} \times 1 \times 0.3910 \approx 37.95$
@@ -857,8 +857,7 @@ We have proven the formula in the bracket has a value of 0, so we can write $\rh
 ```math
 \rho = \phi K T e^{-rT} N(\phi d_2)
 ```
-Long call has a positive rho, long put has a negative rho. With a math example:
-$S=K=100$，$r=5\%$，$q=2\%$，$b=0$，$\sigma=20\%$，$T=1$：
+Long call has a positive rho, long put has a negative rho. With a math example: $S=K=100$, $r=5\%$, $q=2\%$, $b=0$, $\sigma=20\%$, $T=1$:
 - $d_1$ = 0.25, $d_2$ = 0.05
 - $\rho_{\text{call}} = 100e^{-0.05} N(0.05) \approx 49.46$
 Hence for every 1 bps, rho is ~0.00495

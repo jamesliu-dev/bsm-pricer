@@ -889,7 +889,7 @@ So we arrive at the below for Theta:
 ```math
 \color{red}{\Theta = -\frac{S e^{-(q+b)T} n(d_1) \sigma}{2\sqrt{T}} - \phi r K e^{-rT} N(\phi d_2) + \phi (q+b) S e^{-(q+b)T} N(\phi d_1)}
 ```
-A math example: $S=K=100$，$T=1$，$r=5\%$，$q=2\%$，$b=0$，$\sigma=20\%$，得 $d_1=0.25$，$d_2=0.05$
+A math example: $S=K=100$, $T=1$, $r=5\%$, $q=2\%$, $b=0$, $\sigma=20\%$, which gives $d_1=0.25$, $d_2=0.05$.
 ```math
 \Theta \approx -3.790 - 2.473 + 1.174 = -5.089 \quad \text{ (annual)}
 ```
@@ -915,7 +915,7 @@ So we can simplify Vanna to the below ($\phi^2 = 1$):
 ```
 
 Math example:
-$S=K=100$，$T=1$，$r=5\%$，$q=2\%$，$b=0$，$\sigma=20\%$：
+$S=K=100$, $T=1$, $r=5\%$, $q=2\%$, $b=0$, $\sigma=20\%$:
 - $d_1=0.25$，$d_2=0.05$，$n(d_1)\approx0.3867$
 - $\text{Vanna}\approx-0.0947$ (for 100 vol points change)
 - For each vol point, $\Delta$ changes by ~0.000947

@@ -880,9 +880,45 @@ We take the derivative with respect to $T$ in $V$ equation:
 ```
 We already know:
 ```math
-S e^{-(q+b)T} n(d_1) \frac{\partial d_1}{\partial T} - K e^{-rT} n(d_2) \frac{\partial d_2}{\partial T}
+S e^{-(q+b)T} n(d_1) = K e^{-rT} n(d_2)
 ```
 Hence we can simplify the $\frac{\partial V}{\partial T}$ formula a bit:
 ```math
-S e^{-(q+b)T} n(d_1) \left(\frac{\partial d_1}{\partial T} - \frac{\partial d_2}{\partial T}\right) = \frac{S e^{-(q+b)T} n(d_1) \sigma}{2\sqrt{T}}
+S e^{-(q+b)T} n(\phi d_1) \phi \frac{\partial d_1}{\partial T} - K e^{-rT} n(\phi d_2) \phi \frac{\partial d_2}{\partial T} = S e^{-(q+b)T} n(d_1) \left(\frac{\partial d_1}{\partial T} - \frac{\partial d_2}{\partial T}\right) = \frac{S e^{-(q+b)T} n(d_1) \sigma}{2\sqrt{T}}
 ```
+So we arrive at the below for Theta:
+```math
+\color{red}{\Theta = -\frac{S e^{-(q+b)T} n(d_1) \sigma}{2\sqrt{T}} - \phi r K e^{-rT} N(\phi d_2) + \phi (q+b) S e^{-(q+b)T} N(\phi d_1)}
+```
+A math example: $S=K=100$，$T=1$，$r=5\%$，$q=2\%$，$b=0$，$\sigma=20\%$，得 $d_1=0.25$，$d_2=0.05$
+```math
+\Theta \approx -3.790 - 2.473 + 1.174 = -5.089 \quad \text{ (annual)}
+```
+If reporting in trading day, need to divide it by 252.
+
+
+## $\text{Vanna} \left(\frac{\partial \Delta}{\partial \sigma}\right)$
+we already know the formula for $\Delta$
+```math
+\Delta = \phi e^{-(q+b)T} N(\phi d_1)
+```
+So Vanna can be written as:
+```math
+\frac{\partial \Delta}{\partial \sigma} = \phi e^{-(q+b)T} n(\phi d_1) \cdot \phi \frac{\partial d_1}{\partial \sigma}
+```
+We calculate $\frac{\partial d_1}{\partial \sigma}$:
+```math
+\frac{\partial d_1}{\partial \sigma} = -\frac{\ln(F/K)}{\sigma^2\sqrt{T}} + \frac{1}{2}\sqrt{T} = -\frac{1}{\sigma}\left(\frac{\ln(F/K)}{\sigma\sqrt{T}} - \frac{1}{2}\sigma\sqrt{T}\right) = -\frac{d_2}{\sigma}
+```
+So we can simplify Vanna to the below ($\phi^2 = 1$):
+```math
+\text{Vanna} = -e^{-(q+b)T} n(d_1) \frac{d_2}{\sigma}
+```
+
+Math example:
+$S=K=100$，$T=1$，$r=5\%$，$q=2\%$，$b=0$，$\sigma=20\%$：
+- $d_1=0.25$，$d_2=0.05$，$n(d_1)\approx0.3867$
+- $\text{Vanna}\approx-0.0947$ (for 100 vol points change)
+- For each vol point, $\Delta$ changes by ~0.000947
+
+## $\text{Volga} \left(\frac{\partial \text{Vega}}{\partial \sigma}\right)$

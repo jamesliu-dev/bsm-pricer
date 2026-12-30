@@ -662,7 +662,7 @@ d_1 = \frac{\ln\left(\frac{F}{K}\right) + \frac{1}{2}\sigma^2 T}{\sigma\sqrt{T}}
 ```math
 d_1 = \frac{\ln S - \ln K + \left(r-q-b+\frac{1}{2}\sigma^2\right)T}{\sigma\sqrt{T}}, \qquad d_2 = d_1 - \sigma\sqrt{T}
 ```
-Delta is taking the partial derivative of V with respect to S, so for the first term of Call ($N(d_1)$ is a function of $S$m $(u \cdot v)' = u'v + uv'$):
+Delta is taking the partial derivative of V with respect to S, so for the first term of Call ($N(d_1)$ is a function of $S$, $(u \cdot v)' = u'v + uv'$):
 ```math
 \frac{\partial}{\partial S}\left[S e^{-(q+b)T} N(d_1)\right] = e^{-(q+b)T} N(d_1) + S e^{-(q+b)T} \frac{\partial N(d_1)}{\partial S}
 ```
@@ -783,7 +783,13 @@ Finally we conclude:
 ```math
 \text{Vega} = \frac{\partial C}{\partial \sigma} = S e^{-(q+b)T} \sqrt{T} n(d_1)
 ```
-We know both Put and Call have the same Vega if their terms are identical. The equation confirms that. 
+We know both Put and Call have the same Vega if their terms are identical. This is because if you take the derivative with respect to $\sigma$ in put call parity you will see they are the same:
+```math
+C - P = S e^{-(q+b)T} - K e^{-rT}
+```
+```math
+\frac{\partial C}{\partial \sigma} - \frac{\partial P}{\partial \sigma} = 0
+```
 A math example:
 Say $S=K=100$，$r=5\%$，$q=2\%$，$b=1\%$，$\sigma=20\%$，$T=1$：
 
@@ -793,3 +799,90 @@ Say $S=K=100$，$r=5\%$，$q=2\%$，$b=1\%$，$\sigma=20\%$，$T=1$：
 **This is the Vega for $\sigma$ chaning by $1.00$ (100 vol points).** Usually a desk will report Vega in terms of 1 vol point change. So we need to divide the result by 100 and arrive at 0.379. 
 
 ## Rho
+We know:
+```math
+V = \phi S e^{-(q+b)T} N(\phi d_1) - \phi K e^{-rT} N(\phi d_2)
+```
+```math
+d_1 = \frac{\ln\frac{S}{K} + \left(r-q-b+\frac{\sigma^2}{2}\right)T}{\sigma\sqrt{T}}, \qquad d_2 = d_1 - \sigma\sqrt{T}
+```
+$d_1$ only has $r$ in the denominator where it has $rT$:
+```math
+\frac{\partial d_1}{\partial r} = \frac{T}{\sigma\sqrt{T}} = \frac{\sqrt{T}}{\sigma}
+```
+And we know $d_1$ and $d_2$ only has a difference of $\sigma\sqrt{T}$ which does not have $r$:
+```math
+\frac{\partial d_2}{\partial r} = \frac{\sqrt{T}}{\sigma}
+```
+Now we take the derivative with respect to $r$ for the first half of the $V$ equation:
+```math
+\frac{\partial}{\partial r}\left[\phi S e^{-(q+b)T} N(\phi d_1)\right] = \phi S e^{-(q+b)T} n(\phi d_1) \phi \frac{\partial d_1}{\partial r}
+```
+Because $\phi^2 = 1$，$n(-x) = n(x)$ we can write it as:
+```math
+S e^{-(q+b)T} n(d_1) \frac{\sqrt{T}}{\sigma}
+```
+Now we take the derivative with respect to $r$ for the second half of the $V$ equation (note both $e^{-rT}$ and $d_2$ have $r$ so we need to use product rule):
+```math
+\frac{\partial}{\partial r}\left[-\phi K e^{-rT} N(\phi d_2)\right] = \phi K T e^{-rT} N(\phi d_2) - K e^{-rT} n(d_2) \frac{\sqrt{T}}{\sigma}
+```
+So $\rho$ can be written as:
+```math
+\rho = \frac{\sqrt{T}}{\sigma}\left[S e^{-(q+b)T} n(d_1) - K e^{-rT} n(d_2)\right] + \phi K T e^{-rT} N(\phi d_2)
+```
+The value in the bracket is zero. We know $n(x) = \frac{1}{\sqrt{2\pi}} e^{-x^2/2}$ so we can write:
+```math
+\frac{n(d_2)}{n(d_1)} = e^{\frac{d_1^2-d_2^2}{2}}
+```
+And we know:
+```math
+\frac{d_1^2-d_2^2}{2} = \frac{(d_1-d_2)(d_1+d_2)}{2} = \frac{\sigma\sqrt{T}(2d_1-\sigma\sqrt{T})}{2} = d_1\sigma\sqrt{T} - \frac{\sigma^2 T}{2}
+```
+Bring in the $d_1$ formula from the start of this Rho section:
+```math
+d_1\sigma\sqrt{T} - \frac{\sigma^2 T}{2} = \ln\frac{S}{K} + (r-q-b)T
+```
+Hence:
+```math
+\frac{n(d_2)}{n(d_1)} = e^{\frac{d_1^2-d_2^2}{2}} = e^{\ln\frac{S}{K} + (r-q-b)T}
+```
+```math
+n(d_2) = n(d_1) \frac{S}{K} e^{(r-q-b)T}
+```
+Multiply both sides by $K e^{-rT}$:
+```math
+K e^{-rT} n(d_2) = S e^{-(q+b)T} n(d_1)
+```
+We have proven the formula in the bracket has a value of 0, so we can write $\rho$ as:
+```math
+\rho = \phi K T e^{-rT} N(\phi d_2)
+```
+Long call has a positive rho, long put has a negative rho. With a math example:
+$S=K=100$，$r=5\%$，$q=2\%$，$b=0$，$\sigma=20\%$，$T=1$：
+- $d_1$ = 0.25, $d_2$ = 0.05
+- $\rho_{\text{call}} = 100e^{-0.05} N(0.05) \approx 49.46$
+Hence for every 1 bps, rho is ~0.00495
+
+## Theta
+We know:
+```math
+V = \phi S e^{-(q+b)T} N(\phi d_1) - \phi K e^{-rT} N(\phi d_2)
+```
+```math
+d_1 = \frac{\ln\frac{S}{K} + \left(r-q-b+\frac{\sigma^2}{2}\right)T}{\sigma\sqrt{T}}, \qquad d_2 = d_1 - \sigma\sqrt{T}
+```
+We take the derivative with respect to $T$ in $V$ equation:
+```math
+\begin{aligned}
+\frac{\partial V}{\partial T} = \phi \big[&-(q+b)S e^{-(q+b)T} N(\phi d_1) + S e^{-(q+b)T} n(\phi d_1) \phi \frac{\partial d_1}{\partial T} \\
+&+ rK e^{-rT} N(\phi d_2) - K e^{-rT} n(\phi d_2) \phi \frac{\partial d_2}{\partial T}\big]
+\end{aligned}
+```
+We already know:
+```math
+S e^{-(q+b)T} n(d_1) \frac{\partial d_1}{\partial T} - K e^{-rT} n(d_2) \frac{\partial d_2}{\partial T}
+```
+Hence we can simplify the $\frac{\partial V}{\partial T}$ formula a bit:
+```math
+S e^{-(q+b)T} n(d_1) \left(\frac{\partial d_1}{\partial T} - \frac{\partial d_2}{\partial T}\right) = \frac{S e^{-(q+b)T} n(d_1) \sigma}{2\sqrt{T}}
+```

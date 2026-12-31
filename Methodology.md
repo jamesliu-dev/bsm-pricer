@@ -781,7 +781,7 @@ We can simplify:
 ```
 Finally we conclude:
 ```math
-\text{Vega} = \frac{\partial C}{\partial \sigma} = S e^{-(q+b)T} \sqrt{T} n(d_1)
+\color{red}{\text{Vega} = \frac{\partial C}{\partial \sigma} = S e^{-(q+b)T} \sqrt{T} n(d_1)}
 ```
 We know both Put and Call have the same Vega if their terms are identical. This is because if you take the derivative with respect to $\sigma$ in put call parity you will see they are the same:
 ```math
@@ -855,7 +855,7 @@ K e^{-rT} n(d_2) = S e^{-(q+b)T} n(d_1)
 ```
 We have proven the formula in the bracket has a value of 0, so we can write $\rho$ as:
 ```math
-\rho = \phi K T e^{-rT} N(\phi d_2)
+\color{red}{\rho = \phi K T e^{-rT} N(\phi d_2)}
 ```
 Long call has a positive rho, long put has a negative rho. With a math example: $S=K=100$, $r=5\%$, $q=2\%$, $b=0$, $\sigma=20\%$, $T=1$:
 - $d_1$ = 0.25, $d_2$ = 0.05
@@ -911,9 +911,8 @@ We calculate $\frac{\partial d_1}{\partial \sigma}$:
 ```
 So we can simplify Vanna to the below ($\phi^2 = 1$):
 ```math
-\text{Vanna} = -e^{-(q+b)T} n(d_1) \frac{d_2}{\sigma}
+\color{red}{\text{Vanna} = -e^{-(q+b)T} n(d_1) \frac{d_2}{\sigma}}
 ```
-
 Math example:
 $S=K=100$, $T=1$, $r=5\%$, $q=2\%$, $b=0$, $\sigma=20\%$:
 - $d_1=0.25$，$d_2=0.05$，$n(d_1)\approx0.3867$

@@ -862,6 +862,54 @@ Long call has a positive rho, long put has a negative rho. With a math example: 
 - $\rho_{\text{call}} = 100e^{-0.05} N(0.05) \approx 49.46$
 Hence for every 1 bps, rho is ~0.00495
 
+## DivRho (Diva)
+
+We know:
+```math
+\begin{aligned}
+V &= \phi \left[ S e^{-(q+b)T} N(\phi d_1) - K e^{-rT} N(\phi d_2) \right] \\
+d_1 &= \frac{\ln\frac{S}{K} + \left(r-q-b+\frac{\sigma^2}{2}\right)T}{\sigma\sqrt{T}}, \qquad d_2 = d_1 - \sigma\sqrt{T}
+\end{aligned}
+```
+We can write:
+```math
+\frac{\partial V}{\partial q} = -\phi T S e^{-(q+b)T} N(\phi d_1) + S e^{-(q+b)T} n(d_1) \frac{\partial d_1}{\partial q} - K e^{-rT} n(d_2) \frac{\partial d_2}{\partial q}
+```
+We can deduct that:
+```math
+\frac{\partial d_1}{\partial q} = \frac{\partial d_2}{\partial q} = -\frac{\sqrt{T}}{\sigma}
+```
+And we know the below is true from our Rho section:
+```math
+S e^{-(q+b)T} n(d_1) = K e^{-rT} n(d_2)
+```
+This means we can cancel out the last two terms of the $\frac{\partial V}{\partial q} $ equation:
+```math
+\frac{\partial V}{\partial q} = -\phi T S e^{-(q+b)T} N(\phi d_1)
+```
+And we know $\Delta = \phi e^{-(q+b)T} N(\phi d_1)$:
+```math
+\color{red}{\text{DivRho} = -T S \Delta}
+```
+
+Because in our model dividend and borrow appear together as $q+b$, we can conclude that (only if both are continuous, which is not true in practice where many dividend is discrete):
+```math
+\color{red}{\frac{\partial V}{\partial q} = \frac{\partial V}{\partial b}}
+```
+```math
+\color{red}{\text{DivRho} = \text{BorrowRho}}
+```
+
+Math example: Call，$S=K=100$，$r=5\%$，$q=2\%$，$b=0$，$\sigma=20\%$，$T=1$：
+```math
+\begin{aligned}
+d_1 &= 0.25, \qquad \Delta = e^{-0.02} N(0.25) \approx 0.5869 \\
+\text{DivRho} &\approx -58.69
+\end{aligned}
+```
+- This is $q$ change by 100%. For 1% increase in $q$, $V$ will change by ~-0.587, for 1bp increase, change by ~-0.00587
+- A call has negative DivRho because higher $q$ will lower the forward. You can also think that the hedge cost of the call sellers is lower, so they will charge a lower call premium.
+
 ## Theta
 We know:
 ```math

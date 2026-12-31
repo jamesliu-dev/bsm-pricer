@@ -900,7 +900,7 @@ Because in our model dividend and borrow appear together as $q+b$, we can conclu
 \color{red}{\text{DivRho} = \text{BorrowRho}}
 ```
 
-Math example: Call，$S=K=100$，$r=5\%$，$q=2\%$，$b=0$，$\sigma=20\%$，$T=1$：
+Math example: Call, $S=K=100$, $r=5\%$, $q=2\%$, $b=0$, $\sigma=20\%$, $T=1$:
 ```math
 \begin{aligned}
 d_1 &= 0.25, \qquad \Delta = e^{-0.02} N(0.25) \approx 0.5869 \\
@@ -999,8 +999,8 @@ So finally we can write Volga as:
 ```math
 \color{red}{\text{Volga} = \text{Vega} \cdot \frac{d_1 d_2}{\sigma}}
 ```
-Math example: $S=100$，$K=120$，$T=1$，$\sigma=20\%$，$r=q=b=0$
+Math example: $S=100$, $K=120$, $T=1$, $\sigma=20\%$, $r=q=b=0$
 - $d_1=-0.812$，$d_2=-1.012$
-- $\text{Vega}=28.70$，$\text{Volga}=117.8$ (per 100 vol points change)
+- $\text{Vega}=28.70$, $\text{Volga}=117.8$(per 100 vol points change)
 - Hence for each vol point change, Vega(1%) is 0.287, Volga will be 0.0118 (i.e. $\text{Volga} \times 10^{-4}$)
 - i.e. for 1 vol point change, Vega(1%) will change by 0.0118

@@ -920,3 +920,39 @@ $S=K=100$, $T=1$, $r=5\%$, $q=2\%$, $b=0$, $\sigma=20\%$:
 - For each vol point, $\Delta$ changes by ~0.000947
 
 ## $\text{Volga} \left(\frac{\partial \text{Vega}}{\partial \sigma}\right)$
+
+We know Vega is:
+```math
+\text{Vega} = S e^{-(q+b)T} \sqrt{T} n(d_1)
+```
+Then Volga can be written as ($d_1$ is the only term that has $\sigma$):
+```math
+\text{Volga} = \frac{\partial \text{Vega}}{\partial \sigma} = S e^{-(q+b)T} \sqrt{T} n'(d_1) \frac{\partial d_1}{\partial \sigma}
+```
+We know:
+```math
+n(x) = \frac{1}{\sqrt{2\pi}} e^{-x^2/2}
+```
+```math
+n'(x) = -x n(x)
+```
+So we can rewrite:
+```math
+n'(d_1) = n(d_1)(-d_1)\frac{\partial d_1}{\partial \sigma}
+```
+Now we tackle $\frac{\partial d_1}{\partial \sigma}$ like the below:
+```math
+\begin{aligned}
+d_1 &= \frac{\ln\frac{S}{K} + (r-q-b)T}{\sigma\sqrt{T}} + \frac{\sigma\sqrt{T}}{2} \\
+\frac{\partial d_1}{\partial \sigma} &= -\frac{\ln\frac{S}{K} + (r-q-b)T}{\sigma^2\sqrt{T}} + \frac{\sqrt{T}}{2} = -\frac{d_2}{\sigma}
+\end{aligned}
+```
+So finally we can write Volga as:
+```math
+\color{red}{\text{Volga} = \text{Vega} \cdot \frac{d_1 d_2}{\sigma}}
+```
+Math example: $S=100$，$K=120$，$T=1$，$\sigma=20\%$，$r=q=b=0$
+- $d_1=-0.812$，$d_2=-1.012$
+- $\text{Vega}=28.70$，$\text{Volga}=117.8$ (per 100 vol points change)
+- Hence for each vol point change, Vega(1%) is 0.287, Volga will be 0.0118 (i.e. $\text{Volga} \times 10^{-4}$)
+- i.e. for 1 vol point change, Vega(1%) will change by 0.0118

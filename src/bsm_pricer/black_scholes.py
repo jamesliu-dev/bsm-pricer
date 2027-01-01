@@ -1,3 +1,4 @@
+from dataclasses import dataclass
 from typing import Literal
 
 import numpy as np
@@ -5,6 +6,19 @@ from numpy.typing import ArrayLike, NDArray
 from scipy.stats import norm
 
 OptionType = Literal["call", "put"]
+@dataclass(frozen=True)
+class BSMResult:
+    """Container for BSM option price and analytical Greeks."""
+
+    price: NDArray[np.float64]
+    delta: NDArray[np.float64]
+    gamma: NDArray[np.float64]
+    vega: NDArray[np.float64]
+    theta: NDArray[np.float64]
+    rho: NDArray[np.float64]
+    div_rho: NDArray[np.float64]
+    vanna: NDArray[np.float64]
+    volga: NDArray[np.float64]
 
 def forward_and_df(
     spot: ArrayLike,

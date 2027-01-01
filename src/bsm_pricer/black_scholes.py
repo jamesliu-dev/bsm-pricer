@@ -9,7 +9,6 @@ OptionType = Literal["call", "put"]
 @dataclass(frozen=True)
 class BSMResult:
     """Container for BSM option price and analytical Greeks."""
-
     price: NDArray[np.float64]
     delta: NDArray[np.float64]
     gamma: NDArray[np.float64]
@@ -57,7 +56,7 @@ def bsm_price(
     vol: ArrayLike,
     div_yield: ArrayLike = 0.0,
     borrow: ArrayLike = 0.0,
-    option_type: OptionType | ArrayLike = "call",
+    option_type: OptionType | ArrayLike = "call", #option_type can be a single value or an array of values, default to "call" if not defined
 ) -> NDArray[np.float64]:
     """
     Compute European call or put option price under Black-Scholes-Merton using the forward-based representation.
@@ -115,4 +114,20 @@ def bsm_price(
     
     return np.where(vol_sqrt_t > 0.0, bsm_val, det_val)
 
-
+def bsm_greeks(
+    spot: ArrayLike,
+    strike: ArrayLike,
+    time_to_expiry: ArrayLike,
+    rate: ArrayLike,
+    vol: ArrayLike,
+    div_yield: ArrayLike = 0.0,
+    borrow: ArrayLike = 0.0,
+    option_type: OptionType | ArrayLike = "call",
+) -> BSMResult:
+    """
+    Compute European option price and analytical Greeks under BSM.
+    Conventions (raw mathmatical derivatives):
+        - vega: dPrice / dSigma (multiply by 0.01 to get per 1% vol move)
+        - theta: -dPrice / dT (per year; divide by 365 for 1-day decay)
+        - 
+    """

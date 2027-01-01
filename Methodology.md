@@ -943,7 +943,7 @@ A math example: $S=K=100$, $T=1$, $r=5\%$, $q=2\%$, $b=0$, $\sigma=20\%$, which 
 ```
 If reporting in trading day, need to divide it by 252.
 
-I want to comment here on the day convention of 365 and 252. It makes sense if you divide the Theta by both of them, they just tell you different thing:
+I want to comment here on the day convention of 365 and 252. It makes sense if you divide the Theta by both of them, they just tell you different things:
 - Divide by 365: Mathmatically speaking, the time we use in our BSM formula is based on a full year which is 365 days. Dividend ($q$), interest rate ($r$), borrow ($b$) are all calculated base on 365 days. So this gives the literal one-day decay of option value $V$
 - Then why divide by 252? This is because market is not open on the weekend. So if we log 3-day worth of Theta on Monday, it will create a PnL noise. So the desk may look at $\frac{Theta}{252}$ to see how much P&L from other Greeks (e.g. Gamma, Vega) they need to make to cover their Theta decay. 
 - In our Py script we will calculate the per annum Theta, so we have the flexbility to define however we want in terms of daily Theta.
